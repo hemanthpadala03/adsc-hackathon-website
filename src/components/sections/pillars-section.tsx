@@ -10,7 +10,7 @@ export function PillarsSection() {
         <ol className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
           {pillars.map((pillar) => (
             <li key={pillar.index} className="group border-t border-foreground/15 pt-6">
-              <span className="inline-block font-serif text-3xl text-teal transition-transform duration-300 group-hover:translate-x-1">
+              <span className="inline-block font-serif text-3xl text-petrol transition-transform duration-300 group-hover:translate-x-1">
                 {pillar.index}
               </span>
               <h3 className="mt-3 text-xl font-semibold text-foreground">

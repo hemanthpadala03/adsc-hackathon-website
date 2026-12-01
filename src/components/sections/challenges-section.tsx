@@ -26,7 +26,7 @@ export function ChallengesSection({ showLink = false }: Props) {
               key={challenge.id}
               className="rounded-xl border border-dashed border-foreground/25 bg-white p-6 transition-colors hover:border-turquoise"
             >
-              <p className="text-xs font-medium tracking-wide text-teal uppercase">
+              <p className="text-xs font-medium tracking-wide text-petrol uppercase">
                 {challenge.statusLabel}
               </p>
               <h3 className="mt-3 font-serif text-2xl text-foreground">

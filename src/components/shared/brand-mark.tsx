@@ -13,13 +13,13 @@ export function BrandMark({ className, title }: BrandMarkProps) {
       aria-label={title}
     >
       {title ? <title>{title}</title> : null}
-      <rect width="32" height="32" rx="8" className="fill-deep" />
+      <rect width="32" height="32" rx="8" className="fill-rwth" />
       <circle
         cx="13"
         cy="16"
         r="6.25"
         fill="none"
-        stroke="#7eb0df"
+        stroke="#8ebae5"
         strokeWidth="1.75"
       />
       <circle
@@ -27,10 +27,10 @@ export function BrandMark({ className, title }: BrandMarkProps) {
         cy="16"
         r="6.25"
         fill="none"
-        stroke="#8dceab"
+        stroke="#b8d698"
         strokeWidth="1.75"
       />
-      <circle cx="16" cy="16" r="2.1" fill="#7ec8c8" />
+      <circle cx="16" cy="16" r="2.1" fill="#89cccf" />
     </svg>
   );
 }

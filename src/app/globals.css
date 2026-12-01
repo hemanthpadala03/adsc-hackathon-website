@@ -13,9 +13,14 @@
   --font-heading: var(--font-serif);
   --color-rwth: var(--rwth);
   --color-turquoise: var(--turquoise);
-  --color-teal: var(--teal);
+  --color-petrol: var(--petrol);
   --color-green: var(--green);
-  --color-deep: var(--deep);
+  --color-rwth-10: var(--rwth-10);
+  --color-rwth-25: var(--rwth-25);
+  --color-rwth-50: var(--rwth-50);
+  --color-turquoise-25: var(--turquoise-25);
+  --color-turquoise-50: var(--turquoise-50);
+  --color-green-50: var(--green-50);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -56,34 +61,40 @@
 
 :root {
   --background: oklch(1 0 0);
-  --foreground: #0b1f33;
+  --foreground: #000000;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
   --primary: #00549f;
   --primary-foreground: #ffffff;
-  --secondary: oklch(0.97 0 0);
+  --secondary: #e8f1fa;
   --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: #4a5a6a;
-  --accent: oklch(0.97 0 0);
+  --muted: #e8f1fa;
+  --muted-foreground: #646567;
+  --accent: #e8f1fa;
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: #1fb5b0;
+  --ring: #0098a1;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
+  /* Official RWTH colours: Blau, Tuerkis, Gruen, Petrol, with tints */
   --rwth: #00549f;
-  --turquoise: #1fb5b0;
-  --teal: #0b7a82;
-  --green: #2e7d4f;
-  --deep: #07243d;
+  --rwth-10: #e8f1fa;
+  --rwth-25: #c7ddf2;
+  --rwth-50: #8ebae5;
+  --turquoise: #0098a1;
+  --turquoise-25: #cae7e7;
+  --turquoise-50: #89cccf;
+  --green: #57ab27;
+  --green-50: #b8d698;
+  --petrol: #006165;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -144,11 +155,16 @@
   height: 3px;
   width: 6rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--rwth), var(--turquoise), #4caf6e);
+  background: linear-gradient(90deg, var(--rwth-25), var(--turquoise), var(--green));
 }
 
 .spectrum-text {
-  background: linear-gradient(90deg, #7eb0df, #7ec8c8, #8dceab);
+  background: linear-gradient(
+    90deg,
+    var(--rwth-50),
+    var(--turquoise-50),
+    var(--green-50)
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

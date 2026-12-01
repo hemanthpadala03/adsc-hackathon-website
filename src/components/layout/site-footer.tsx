@@ -9,7 +9,7 @@ import { socialLinks } from "@/config/social";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-deep text-white">
+    <footer className="bg-rwth text-white">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-3">
@@ -17,21 +17,21 @@ export function SiteFooter() {
             <p className="font-serif text-xl">{siteConfig.name}</p>
           </div>
           <SpectrumRule className="mt-5" />
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#d5e2ea]">
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-rwth-10">
             Organised by the {siteConfig.organiser} ({siteConfig.organiserShort}) at{" "}
             {siteConfig.university}.
           </p>
-          <p className="mt-3 text-sm text-[#c7ebe6]">{siteConfig.motto}</p>
+          <p className="mt-3 text-sm text-turquoise-25">{siteConfig.motto}</p>
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="text-sm font-medium text-[#c7ebe6]">Explore</h2>
+          <h2 className="text-sm font-medium text-turquoise-25">Explore</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {footerNavigation.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-[#d5e2ea] underline-offset-4 hover:text-white hover:underline"
+                  className="text-rwth-10 underline-offset-4 hover:text-white hover:underline"
                 >
                   {item.label}
                 </Link>
@@ -41,8 +41,8 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <h2 className="text-sm font-medium text-[#c7ebe6]">Contact</h2>
-          <ul className="mt-4 space-y-2 text-sm text-[#d5e2ea]">
+          <h2 className="text-sm font-medium text-turquoise-25">Contact</h2>
+          <ul className="mt-4 space-y-2 text-sm text-rwth-10">
             {siteConfig.contactEmail ? (
               <li>
                 <a
@@ -71,7 +71,7 @@ export function SiteFooter() {
         </div>
       </Container>
       <div className="border-t border-white/10">
-        <Container className="py-5 text-xs text-[#aebfcb]">
+        <Container className="py-5 text-xs text-rwth-25">
           © {siteConfig.organiser}. The event name, date and venue are not yet final.
         </Container>
       </div>

@@ -16,15 +16,15 @@ export default function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "center",
         padding: 80,
-        background: "#07243d",
+        background: "#00549f",
         color: "white",
       }}
     >
-      <div style={{ fontSize: 28, color: "#c7ebe6" }}>
+      <div style={{ fontSize: 28, color: "#cae7e7" }}>
         {`${siteConfig.organiser} · ${siteConfig.university}`}
       </div>
       <div style={{ fontSize: 96, marginTop: 24 }}>{siteConfig.name}</div>
-      <div style={{ fontSize: 44, marginTop: 24, color: "#8dceab" }}>
+      <div style={{ fontSize: 44, marginTop: 24, color: "#b8d698" }}>
         {siteConfig.motto}
       </div>
       <div
@@ -33,7 +33,7 @@ export default function OpengraphImage() {
           height: 8,
           width: 240,
           borderRadius: 4,
-          background: "linear-gradient(90deg, #00549f, #1fb5b0, #4caf6e)",
+          background: "linear-gradient(90deg, #c7ddf2, #0098a1, #57ab27)",
         }}
       />
     </div>,

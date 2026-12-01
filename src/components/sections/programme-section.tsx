@@ -33,7 +33,7 @@ export function ProgrammeSection({ showLink = false }: Props) {
           <ol className="space-y-6 border-l border-foreground/15 pl-6">
             {schedule.map((item) => (
               <li key={item.id}>
-                <p className="text-sm font-medium text-teal">
+                <p className="text-sm font-medium text-petrol">
                   {item.time ?? "Time to be confirmed"}
                 </p>
                 <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
