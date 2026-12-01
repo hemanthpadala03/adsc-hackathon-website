@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BrandMark } from "@/components/shared/brand-mark";
 import { Container } from "@/components/shared/container";
 import { SpectrumRule } from "@/components/shared/spectrum-rule";
-import { footerNavigation } from "@/config/navigation";
+import { footerNavigation, legalNavigation } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { socialLinks } from "@/config/social";
 
@@ -71,8 +71,21 @@ export function SiteFooter() {
         </div>
       </Container>
       <div className="border-t border-white/10">
-        <Container className="py-5 text-xs text-rwth-25">
-          © {siteConfig.organiser}. The event name, date and venue are not yet final.
+        <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-xs text-rwth-25">
+          <p>
+            © {siteConfig.organiser}. The event name, date and venue are not yet final.
+          </p>
+          <nav aria-label="Legal" className="flex gap-4">
+            {legalNavigation.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="underline-offset-4 hover:text-white hover:underline"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </Container>
       </div>
     </footer>

@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "cn";
 
 import { buttonVariants } from "@/components/ui/button";
-import { registrationConfig } from "@/config/registration";
+import { isRegistrationOpen, registrationConfig } from "@/config/registration";
 
 type RegistrationCtaProps = {
   size?: "default" | "xl";
@@ -12,7 +13,9 @@ type RegistrationCtaProps = {
 
 /**
  * Single registration entry point. It reads `registrationConfig` only.
- * With no URL it renders a disabled, non-interactive state and never a form.
+ * - external `url` set: opens that link in a new tab,
+ * - otherwise, when registration is open: goes to the in-house form,
+ * - otherwise: a disabled, non-interactive state.
  */
 export function RegistrationCta({
   size = "xl",
@@ -21,27 +24,35 @@ export function RegistrationCta({
 }: RegistrationCtaProps) {
   const classes = cn(buttonVariants({ variant, size }), className);
 
-  if (!registrationConfig.url) {
+  if (registrationConfig.url) {
     return (
-      <span
-        role="link"
-        aria-disabled="true"
-        className={cn(classes, "cursor-not-allowed opacity-70")}
+      <a
+        href={registrationConfig.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={classes}
       >
-        {registrationConfig.closedLabel}
-      </span>
+        {registrationConfig.openLabel}
+        <ArrowUpRight aria-hidden />
+      </a>
+    );
+  }
+
+  if (isRegistrationOpen()) {
+    return (
+      <Link href={registrationConfig.path} className={classes}>
+        {registrationConfig.openLabel}
+      </Link>
     );
   }
 
   return (
-    <a
-      href={registrationConfig.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={classes}
+    <span
+      role="link"
+      aria-disabled="true"
+      className={cn(classes, "cursor-not-allowed opacity-70")}
     >
-      {registrationConfig.openLabel}
-      <ArrowUpRight aria-hidden />
-    </a>
+      {registrationConfig.closedLabel}
+    </span>
   );
 }

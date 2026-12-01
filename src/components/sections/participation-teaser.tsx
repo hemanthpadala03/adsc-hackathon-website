@@ -3,6 +3,7 @@ import { MoreLink } from "@/components/shared/more-link";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { StatusPill } from "@/components/shared/status-pill";
 import { participationCopy } from "@/config/copy";
+import { isRegistrationOpen } from "@/config/registration";
 import { RegistrationCta } from "@/features/registration/registration-cta";
 
 /** Short version for the home page: one line and the registration button. */
@@ -19,7 +20,11 @@ export function ParticipationTeaser() {
           lede={copy.lede}
         />
         <div className="mt-8 space-y-4">
-          <StatusPill>Registration is not open yet</StatusPill>
+          <StatusPill>
+            {isRegistrationOpen()
+              ? "Registration is open"
+              : "Registration is not open yet"}
+          </StatusPill>
           <div>
             <RegistrationCta />
           </div>
