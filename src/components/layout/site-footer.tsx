@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { BrandMark } from "@/components/shared/brand-mark";
@@ -22,6 +23,22 @@ export function SiteFooter() {
             {siteConfig.university}.
           </p>
           <p className="mt-3 text-sm text-rwth-25">{siteConfig.motto}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Image
+              src="/images/logo-adsc.png"
+              alt="Aachen Data Science Club logo"
+              width={165}
+              height={60}
+              className="h-10 w-auto rounded-md"
+            />
+            <Image
+              src="/images/logo-rwth.png"
+              alt="RWTH Aachen University logo"
+              width={362}
+              height={130}
+              className="h-10 w-auto rounded-md bg-white px-2 py-1"
+            />
+          </div>
         </div>
 
         <nav aria-label="Footer">

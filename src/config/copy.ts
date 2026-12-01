@@ -206,6 +206,7 @@ export const campusCopy = {
 };
 
 export const galleryCopy = {
-  eyebrow: "Together",
-  title: "Students working side by side",
+  eyebrow: "The people",
+  title: "Built by people, together",
+  lede: "A hackathon is mostly conversation: students, researchers and practitioners from different fields working through one problem at the same table. These photos are stand-ins until we add our own from ADSC events.",
 };

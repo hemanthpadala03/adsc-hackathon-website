@@ -23,16 +23,18 @@ export function PhotoGallery() {
           id="gallery-heading"
           eyebrow={galleryCopy.eyebrow}
           title={galleryCopy.title}
+          lede={galleryCopy.lede}
         />
-        <ul className="mt-12 grid gap-6 md:grid-cols-2">
-          {galleryPhotos.map((photo, index) => {
-            const tall = photo.height > photo.width;
-            return (
-              <li
-                key={photo.src}
-                className={tall ? "md:col-start-2 md:row-span-2 md:row-start-1" : undefined}
-              >
-                <Reveal delay={index * 120} className="h-full">
+        {/* One Reveal for the whole grid so all photos fade in together. */}
+        <Reveal className="mt-12">
+          <ul className="grid gap-6 md:grid-cols-2">
+            {galleryPhotos.map((photo) => {
+              const tall = photo.height > photo.width;
+              return (
+                <li
+                  key={photo.src}
+                  className={tall ? "md:col-start-2 md:row-span-2 md:row-start-1" : undefined}
+                >
                   <figure className="flex h-full flex-col">
                     <div
                       className={`zoom-frame relative rounded-xl shadow-sm ${tall ? "md:min-h-0 md:flex-1" : ""}`}
@@ -54,11 +56,11 @@ export function PhotoGallery() {
                       </figcaption>
                     ) : null}
                   </figure>
-                </Reveal>
-              </li>
-            );
-          })}
-        </ul>
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
       </Container>
     </section>
   );
