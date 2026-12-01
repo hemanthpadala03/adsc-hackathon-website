@@ -206,6 +206,6 @@ export const campusCopy = {
 };
 
 export const galleryCopy = {
-  eyebrow: "Moments",
-  title: "Life at ADSC",
+  eyebrow: "Together",
+  title: "Students working side by side",
 };

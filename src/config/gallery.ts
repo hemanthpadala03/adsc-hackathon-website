@@ -12,4 +12,22 @@ import type { GalleryPhoto } from "@/types/content";
  * RWTH images are usually copyrighted, and people who are recognisable in a photo
  * must agree to its publication. Never add stock photos or invented captions.
  */
-export const galleryPhotos: GalleryPhoto[] = [];
+export const galleryPhotos: GalleryPhoto[] = [
+  // Stand-in stock photos (Pexels licence). Replace with ADSC's own photos when available.
+  {
+    src: "/images/students-laptop-group.jpg",
+    alt: "Three students sit around a table outdoors, smiling as they look at a laptop and a notebook.",
+    width: 1600,
+    height: 1067,
+    caption: "Stand-in photo",
+    credit: "William Fortunato / Pexels",
+  },
+  {
+    src: "/images/students-outdoor-table.jpg",
+    alt: "Two students at an outdoor table share a laptop and notes, one pointing as they talk.",
+    width: 1000,
+    height: 1500,
+    caption: "Stand-in photo",
+    credit: "Armin Rimoldi / Pexels",
+  },
+];

@@ -12,7 +12,7 @@ export function PageHero({ eyebrow, title, lede }: PageHeroProps) {
     <section className="border-b border-white/10 bg-rwth text-white">
       <Container className="py-16 md:py-24">
         <p className="text-sm font-medium tracking-wide text-turquoise-25">{eyebrow}</p>
-        <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-tight md:text-6xl">
+        <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight break-words sm:text-5xl md:text-6xl">
           {title}
         </h1>
         <SpectrumRule className="mt-6" />
