@@ -1,12 +1,12 @@
 import { AboutSection } from "@/components/sections/about-section";
-import { ChallengesSection } from "@/components/sections/challenges-section";
-import { FaqSection } from "@/components/sections/faq-section";
+import { ChallengesTeaser } from "@/components/sections/challenges-teaser";
+import { FaqTeaser } from "@/components/sections/faq-teaser";
 import { Hero } from "@/components/sections/hero";
 import { HighlightsSection } from "@/components/sections/highlights-section";
-import { ParticipationSection } from "@/components/sections/participation-section";
+import { ParticipationTeaser } from "@/components/sections/participation-teaser";
 import { PillarsSection } from "@/components/sections/pillars-section";
-import { ProgrammeSection } from "@/components/sections/programme-section";
-import { SponsorsSection } from "@/components/sections/sponsors-section";
+import { ProgrammeTeaser } from "@/components/sections/programme-teaser";
+import { SponsorsTeaser } from "@/components/sections/sponsors-teaser";
 
 export default function Home() {
   return (
@@ -15,11 +15,11 @@ export default function Home() {
       <AboutSection />
       <PillarsSection />
       <HighlightsSection />
-      <ChallengesSection showLink />
-      <ProgrammeSection showLink />
-      <SponsorsSection showLink />
-      <ParticipationSection showLink />
-      <FaqSection preview />
+      <ChallengesTeaser />
+      <ProgrammeTeaser />
+      <SponsorsTeaser />
+      <ParticipationTeaser />
+      <FaqTeaser />
     </>
   );
 }

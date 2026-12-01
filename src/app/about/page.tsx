@@ -2,23 +2,17 @@ import { AboutSection } from "@/components/sections/about-section";
 import { HighlightsSection } from "@/components/sections/highlights-section";
 import { PillarsSection } from "@/components/sections/pillars-section";
 import { PageHero } from "@/components/shared/page-hero";
-import { siteConfig } from "@/config/site";
+import { pageCopy } from "@/config/copy";
 import { createMetadata } from "@/lib/metadata";
 
-export const metadata = createMetadata(
-  "About",
-  `The vision behind the ${siteConfig.name}: sustainability, emerging technology and real-world impact.`,
-  "/about",
-);
+const copy = pageCopy.about;
+
+export const metadata = createMetadata(copy.metaTitle, copy.metaDescription, "/about");
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        eyebrow="About"
-        title="Innovate. Sustain. Inspire."
-        lede={siteConfig.description}
-      />
+      <PageHero eyebrow={copy.eyebrow} title={copy.heading} lede={copy.lede} />
       <AboutSection />
       <PillarsSection />
       <HighlightsSection />

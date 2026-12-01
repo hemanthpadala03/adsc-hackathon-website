@@ -1,5 +1,6 @@
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { highlightsCopy } from "@/config/copy";
 import { highlights } from "@/config/event";
 
 export function HighlightsSection() {
@@ -8,8 +9,8 @@ export function HighlightsSection() {
       <Container>
         <SectionHeading
           id="highlights-heading"
-          eyebrow="Format"
-          title="What to expect"
+          eyebrow={highlightsCopy.eyebrow}
+          title={highlightsCopy.title}
         />
         <dl className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {highlights.map((item) => (

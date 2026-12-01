@@ -75,22 +75,31 @@ export const challenges: Challenge[] = [
     id: "placeholder-01",
     title: "Challenge to be announced",
     statusLabel: "Placeholder 01",
+    featured: true,
     summary:
       "Reserved for a confirmed brief. This entry is not a real task and will be replaced when a challenge owner publishes one.",
+    description:
+      "The full brief will appear here once it is confirmed: the problem, who it is for and what a useful result looks like. This placeholder is not a real task.",
   },
   {
     id: "placeholder-02",
     title: "Challenge to be announced",
     statusLabel: "Placeholder 02",
+    featured: true,
     summary:
       "Reserved for a confirmed brief. Add the title, the problem and who it is for in this list when they are known.",
+    description:
+      "The full brief will be added here once the challenge owner has confirmed it. This placeholder is not a real task.",
   },
   {
     id: "placeholder-03",
     title: "Challenge to be announced",
     statusLabel: "Placeholder 03",
+    featured: false,
     summary:
       "Reserved for a confirmed brief. Leave the placeholder label in place until the description is final.",
+    description:
+      "The full brief will be added here once it is confirmed. This placeholder is not a real task.",
   },
 ];
 
@@ -125,6 +134,7 @@ export const unconfirmedDetails = [
 export const faqs: FaqItem[] = [
   {
     id: "what",
+    featured: true,
     question: "What is the ADSC Hackathon?",
     answer:
       "It is a large-scale interdisciplinary hackathon organised by the Aachen Data Science Club at RWTH Aachen University. Teams work on practical challenges that sit between sustainability, technology and real-world impact. The official event name has not been finalised. Until it is, this website uses ADSC Hackathon.",
@@ -143,12 +153,14 @@ export const faqs: FaqItem[] = [
   },
   {
     id: "duration",
+    featured: true,
     question: "How long is the hacking?",
     answer:
       "Approximately 24 hours of active hacking. A full schedule, including how the day opens and how work is presented, has not been published.",
   },
   {
     id: "who",
+    featured: true,
     question: "Who can take part?",
     answer:
       "Different technical experience levels are welcome, and interdisciplinary teams are encouraged. Eligibility, team size and any prerequisites will be confirmed when registration opens.",
@@ -161,12 +173,14 @@ export const faqs: FaqItem[] = [
   },
   {
     id: "when-where",
+    featured: true,
     question: "When and where does it take place?",
     answer:
       "The date and the venue have not been announced. Both will be published on this website when they are confirmed.",
   },
   {
     id: "register",
+    featured: true,
     question: "How do I register?",
     answer:
       "Registration is not open. Ticketing and payment will be handled by an external platform, so this website will not collect payment details. The registration link will appear here once it exists.",

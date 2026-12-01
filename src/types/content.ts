@@ -14,11 +14,18 @@ export type Highlight = {
   description: string;
 };
 
+/**
+ * Short version (`summary`) is used by home-page teasers.
+ * Long version (`description`) is used by the Challenges page.
+ * `featured` decides which items the home page teaser shows.
+ */
 export type Challenge = {
   id: string;
   title: string;
   statusLabel: string;
   summary: string;
+  description: string;
+  featured: boolean;
 };
 
 export type ScheduleItem = {
@@ -37,9 +44,26 @@ export type FaqItem = {
   id: string;
   question: string;
   answer: string;
+  /** Shown in the home-page preview when true. */
+  featured?: boolean;
 };
 
 export type SocialLink = {
   label: string;
   href: string;
+};
+
+export type SectionCopy = {
+  eyebrow: string;
+  title: string;
+  lede?: string;
+  linkLabel?: string;
+};
+
+export type PageCopy = {
+  metaTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  heading: string;
+  lede: string;
 };
