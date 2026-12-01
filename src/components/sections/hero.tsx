@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "cn";
@@ -19,6 +20,16 @@ export function Hero() {
       <div
         aria-hidden
         className="absolute inset-x-0 bottom-0 h-1.5 bg-[linear-gradient(90deg,var(--rwth),var(--turquoise),var(--green))]"
+      />
+      <Image
+        src="/images/campus-skyline.svg"
+        alt=""
+        width={1440}
+        height={220}
+        unoptimized
+        priority
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-1.5 max-h-56 w-full object-cover object-bottom select-none"
       />
       <Container className="relative grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="reveal">

@@ -54,3 +54,10 @@ src/config, lib, types
 `feature/initial-website` → `dev` → `main`. CI (`.github/workflows/ci.yml`) runs lint, typecheck and
 build. Deploy with Vercel's GitHub integration: `main` is production, other branches get previews.
 Optionally set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) to the final domain.
+
+## Pictures
+
+- `public/images/campus-skyline.svg` (hero) and `campus-scene.svg` (home page) are illustrations in the
+  official RWTH colours, generated for this project. They are not photos of real places or people.
+- Real photos go in `src/config/gallery.ts` (see the comment there). The gallery stays hidden until
+  the list has entries. Only publish photos the club owns or has permission to use.
