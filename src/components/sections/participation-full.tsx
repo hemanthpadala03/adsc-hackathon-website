@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { StatusPill } from "@/components/shared/status-pill";
 import { participationCopy, participationSteps } from "@/config/copy";
 import { capacityPolicy, unconfirmedDetails } from "@/config/event";
-import { isRegistrationOpen } from "@/config/registration";
+import { formatTicketPrice, isRegistrationOpen } from "@/config/registration";
 import { RegistrationCta } from "@/features/registration/registration-cta";
 
 /** Long version for the Participation page: how it works, capacity note, open items. */
@@ -54,6 +54,11 @@ export function ParticipationFull() {
                 ? "Registration is open"
                 : "Registration is not open yet"}
             </StatusPill>
+            {isRegistrationOpen() ? (
+              <p className="text-foreground">
+                Participation fee: <strong>{formatTicketPrice()}</strong>
+              </p>
+            ) : null}
             <div>
               <RegistrationCta />
             </div>

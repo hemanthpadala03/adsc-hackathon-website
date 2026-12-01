@@ -32,8 +32,16 @@ export const registrationConfig = {
   reservationMinutes: 30,
 };
 
+/**
+ * Registration is open when REGISTRATION_OPEN is "true", closed when it is "false".
+ * When it is unset, Vercel preview deployments show it as open so reviewers can see the
+ * price and the form. Production stays closed until REGISTRATION_OPEN is "true".
+ */
 export function isRegistrationOpen(): boolean {
-  return process.env.REGISTRATION_OPEN === "true";
+  const setting = process.env.REGISTRATION_OPEN;
+  if (setting === "true") return true;
+  if (setting === "false") return false;
+  return process.env.VERCEL_ENV === "preview";
 }
 
 export function formatTicketPrice(): string {

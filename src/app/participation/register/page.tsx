@@ -3,7 +3,9 @@ import Link from "next/link";
 import { Container } from "@/components/shared/container";
 import { PageHero } from "@/components/shared/page-hero";
 import { formatTicketPrice, isRegistrationOpen } from "@/config/registration";
+import { isDatabaseConfigured } from "@/features/registration/db";
 import { RegisterForm } from "@/features/registration/register-form";
+import { isStripeConfigured } from "@/features/registration/stripe";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(
@@ -30,6 +32,15 @@ export default function RegisterPage() {
         <Container className="max-w-2xl">
           {open ? (
             <>
+              {!isDatabaseConfigured() || !isStripeConfigured() ? (
+                <p
+                  role="note"
+                  className="mb-8 rounded-lg border border-petrol/40 bg-rwth-10 px-4 py-3 text-sm text-foreground"
+                >
+                  <strong>Preview.</strong> This form is not connected to payments yet,
+                  so nothing you enter is saved and no payment is taken.
+                </p>
+              ) : null}
               <p className="mb-8 text-muted-foreground">
                 Participation fee:{" "}
                 <strong className="text-foreground">{formatTicketPrice()}</strong>. Your
