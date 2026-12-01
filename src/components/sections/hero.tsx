@@ -8,9 +8,18 @@ import { Motto } from "@/components/shared/motto";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 
+import Image from "next/image";
+
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-rwth via-teal to-green text-white">
+      <Image
+        src= "/images/hero-2.jpg"
+        alt=""
+        fill
+        priority
+        className="object-cover object-center opacity-20"
+      />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_85%_20%,rgba(31,181,176,0.22),transparent),radial-gradient(50%_60%_at_5%_100%,rgba(0,84,159,0.45),transparent)]"
