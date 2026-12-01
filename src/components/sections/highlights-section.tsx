@@ -1,4 +1,5 @@
 import { Container } from "@/components/shared/container";
+import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { highlightsCopy } from "@/config/copy";
 import { highlights } from "@/config/event";
@@ -13,13 +14,17 @@ export function HighlightsSection() {
           title={highlightsCopy.title}
         />
         <dl className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {highlights.map((item) => (
-            <div key={item.title} className="border-l-2 border-turquoise pl-5">
+          {highlights.map((item, index) => (
+            <Reveal
+              key={item.title}
+              delay={index * 120}
+              className="h-full rounded-r-lg border-l-2 border-turquoise py-1 pl-5 hover:border-rwth hover:bg-rwth-10"
+            >
               <dt className="font-serif text-2xl text-foreground">{item.title}</dt>
               <dd className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 {item.description}
               </dd>
-            </div>
+            </Reveal>
           ))}
         </dl>
       </Container>

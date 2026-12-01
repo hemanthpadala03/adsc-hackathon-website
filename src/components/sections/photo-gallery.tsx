@@ -6,7 +6,11 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { galleryCopy } from "@/config/copy";
 import { galleryPhotos } from "@/config/gallery";
 
-/** Renders nothing while src/config/gallery.ts is empty. */
+/**
+ * Renders nothing while src/config/gallery.ts is empty.
+ * On wide screens a tall (portrait) photo fills the right column beside two stacked
+ * landscape photos; on narrow screens every photo simply stacks.
+ */
 export function PhotoGallery() {
   if (galleryPhotos.length === 0) {
     return null;
@@ -20,32 +24,40 @@ export function PhotoGallery() {
           eyebrow={galleryCopy.eyebrow}
           title={galleryCopy.title}
         />
-        <ul className="mt-12 columns-1 gap-6 sm:columns-2">
-          {galleryPhotos.map((photo, index) => (
-            <li key={photo.src} className="mb-6 break-inside-avoid">
-              <Reveal delay={index * 120}>
-                <figure>
-                  <div className="zoom-frame rounded-xl shadow-sm">
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      width={photo.width}
-                      height={photo.height}
-                      sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw"
-                      className="h-auto w-full"
-                    />
-                  </div>
-                  {photo.caption || photo.credit ? (
-                    <figcaption className="mt-2 text-sm text-muted-foreground">
-                      {photo.caption}
-                      {photo.caption && photo.credit ? " · " : ""}
-                      {photo.credit ? `Photo: ${photo.credit}` : null}
-                    </figcaption>
-                  ) : null}
-                </figure>
-              </Reveal>
-            </li>
-          ))}
+        <ul className="mt-12 grid gap-6 md:grid-cols-2">
+          {galleryPhotos.map((photo, index) => {
+            const tall = photo.height > photo.width;
+            return (
+              <li
+                key={photo.src}
+                className={tall ? "md:col-start-2 md:row-span-2 md:row-start-1" : undefined}
+              >
+                <Reveal delay={index * 120} className="h-full">
+                  <figure className="flex h-full flex-col">
+                    <div
+                      className={`zoom-frame relative rounded-xl shadow-sm ${tall ? "md:min-h-0 md:flex-1" : ""}`}
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw"
+                        className={`h-auto w-full ${tall ? "md:absolute md:inset-0 md:h-full md:object-cover" : ""}`}
+                      />
+                    </div>
+                    {photo.caption || photo.credit ? (
+                      <figcaption className="mt-2 text-sm text-muted-foreground">
+                        {photo.caption}
+                        {photo.caption && photo.credit ? " · " : ""}
+                        {photo.credit ? `Photo: ${photo.credit}` : null}
+                      </figcaption>
+                    ) : null}
+                  </figure>
+                </Reveal>
+              </li>
+            );
+          })}
         </ul>
       </Container>
     </section>

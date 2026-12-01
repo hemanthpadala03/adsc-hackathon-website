@@ -1,5 +1,4 @@
 import { AboutSection } from "@/components/sections/about-section";
-import { CampusSection } from "@/components/sections/campus-section";
 import { ChallengesTeaser } from "@/components/sections/challenges-teaser";
 import { FaqTeaser } from "@/components/sections/faq-teaser";
 import { Hero } from "@/components/sections/hero";
@@ -15,7 +14,6 @@ export default function Home() {
     <>
       <Hero />
       <AboutSection />
-      <CampusSection />
       <PillarsSection />
       <HighlightsSection />
       <PhotoGallery />

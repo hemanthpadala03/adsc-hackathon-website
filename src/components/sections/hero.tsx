@@ -1,10 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "cn";
 
 import { Container } from "@/components/shared/container";
-import { FieldIllustration } from "@/components/shared/field-illustration";
 import { Motto } from "@/components/shared/motto";
 import { buttonVariants } from "@/components/ui/button";
 import { heroCopy } from "@/config/copy";
@@ -12,27 +10,9 @@ import { siteConfig } from "@/config/site";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(135deg,var(--rwth)_0%,var(--rwth)_55%,var(--petrol)_100%)] text-white">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_55%_at_90%_15%,rgba(0,152,161,0.55),transparent),radial-gradient(40%_50%_at_80%_100%,rgba(87,171,39,0.35),transparent)]"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 h-1.5 bg-[linear-gradient(90deg,var(--rwth),var(--rwth-50))]"
-      />
-      <Image
-        src="/images/campus-skyline.svg"
-        alt=""
-        width={1440}
-        height={220}
-        unoptimized
-        priority
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-1.5 max-h-56 w-full object-cover object-bottom select-none"
-      />
-      <Container className="relative grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="reveal">
+    <section className="border-b border-white/10 bg-rwth text-white">
+      <Container className="py-20 md:py-28">
+        <div className="reveal max-w-3xl">
           <p className="text-sm font-medium tracking-wide text-rwth-25">
             {siteConfig.organiser} · {siteConfig.university}
           </p>
@@ -65,9 +45,6 @@ export function Hero() {
             </Link>
           </div>
           <p className="mt-6 text-sm text-rwth-25">{heroCopy.note}</p>
-        </div>
-        <div className="hidden lg:block" aria-hidden>
-          <FieldIllustration />
         </div>
       </Container>
     </section>

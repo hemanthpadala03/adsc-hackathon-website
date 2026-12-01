@@ -23,6 +23,13 @@ export const galleryPhotos: GalleryPhoto[] = [
     credit: "William Fortunato / Pexels",
   },
   {
+    src: "/images/team-meeting-table.jpg",
+    alt: "A woman smiles across a meeting table at two colleagues with laptops, in a bright room with large windows.",
+    width: 1400,
+    height: 700,
+    caption: "Stand-in photo",
+  },
+  {
     src: "/images/students-outdoor-table.jpg",
     alt: "Two students at an outdoor table share a laptop and notes, one pointing as they talk.",
     width: 1000,
