@@ -106,3 +106,10 @@ repository, because it is public.
 You remain responsible for the stored names, emails and dietary needs. Keep the database in the EU,
 restrict who can open it, keep the keys secret, delete data once it is no longer needed, and report a
 breach to the data protection authority within 72 hours.
+
+## Pictures
+
+- `public/images/campus-skyline.svg` (hero) and `campus-scene.svg` (home page) are illustrations in the
+  official RWTH colours, generated for this project. They are not photos of real places or people.
+- Real photos go in `src/config/gallery.ts` (see the comment there). The gallery stays hidden until
+  the list has entries. Only publish photos the club owns or has permission to use.

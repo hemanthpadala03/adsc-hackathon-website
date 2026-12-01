@@ -196,3 +196,16 @@ export const pageCopy: Record<
     lede: "All experience levels are welcome and interdisciplinary teams are encouraged. Registration opens once the platform is confirmed.",
   },
 };
+
+export const campusCopy = {
+  eyebrow: "On campus",
+  title: "Made by students, for everyone",
+  lede: "The hackathon grows out of the Aachen Data Science Club, a student club at RWTH Aachen University. Expect people from many fields, laptops open and ideas moving fast.",
+  alt: "Illustration of five students with laptops at a long table in a bright hall with arched windows. Icons for code, a leaf and a lightbulb float above them.",
+  caption: "Illustration",
+};
+
+export const galleryCopy = {
+  eyebrow: "Moments",
+  title: "Life at ADSC",
+};

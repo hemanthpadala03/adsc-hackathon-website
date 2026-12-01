@@ -67,3 +67,13 @@ export type PageCopy = {
   heading: string;
   lede: string;
 };
+
+/** A real photograph. Only add photos the club owns or has permission to publish. */
+export type GalleryPhoto = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+  credit?: string;
+};
