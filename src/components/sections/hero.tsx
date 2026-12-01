@@ -19,7 +19,7 @@ export function Hero() {
       />
       <div
         aria-hidden
-        className="absolute inset-x-0 bottom-0 h-1.5 bg-[linear-gradient(90deg,var(--rwth),var(--turquoise),var(--green))]"
+        className="absolute inset-x-0 bottom-0 h-1.5 bg-[linear-gradient(90deg,var(--rwth),var(--rwth-50))]"
       />
       <Image
         src="/images/campus-skyline.svg"
@@ -33,7 +33,7 @@ export function Hero() {
       />
       <Container className="relative grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="reveal">
-          <p className="text-sm font-medium tracking-wide text-turquoise-25">
+          <p className="text-sm font-medium tracking-wide text-rwth-25">
             {siteConfig.organiser} · {siteConfig.university}
           </p>
           <h1 className="mt-5 font-serif text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">

@@ -162,7 +162,7 @@
   height: 3px;
   width: 6rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--rwth-25), var(--turquoise), var(--green));
+  background: linear-gradient(90deg, var(--rwth), var(--rwth-50));
 }
 
 .spectrum-text {

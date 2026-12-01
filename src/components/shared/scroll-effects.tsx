@@ -34,7 +34,7 @@ export function ScrollProgress() {
     >
       <div
         ref={bar}
-        className="h-full origin-left bg-gradient-to-r from-turquoise via-green to-rwth-50"
+        className="h-full origin-left bg-gradient-to-r from-rwth to-rwth-50"
         style={{ transform: "scaleX(0)" }}
       />
     </div>

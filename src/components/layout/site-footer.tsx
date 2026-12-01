@@ -21,11 +21,11 @@ export function SiteFooter() {
             Organised by the {siteConfig.organiser} ({siteConfig.organiserShort}) at{" "}
             {siteConfig.university}.
           </p>
-          <p className="mt-3 text-sm text-turquoise-25">{siteConfig.motto}</p>
+          <p className="mt-3 text-sm text-rwth-25">{siteConfig.motto}</p>
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="text-sm font-medium text-turquoise-25">Explore</h2>
+          <h2 className="text-sm font-medium text-rwth-25">Explore</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {footerNavigation.map((item) => (
               <li key={item.href}>
@@ -41,7 +41,7 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <h2 className="text-sm font-medium text-turquoise-25">Contact</h2>
+          <h2 className="text-sm font-medium text-rwth-25">Contact</h2>
           <ul className="mt-4 space-y-2 text-sm text-rwth-10">
             {siteConfig.contactEmail ? (
               <li>
