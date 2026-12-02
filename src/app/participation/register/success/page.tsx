@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(
   "Thank you",
-  "Thank you for registering for the ADSC Hackathon.",
+  "Thank you for registering for sustAInIT.",
   "/participation/register/success",
 );
 

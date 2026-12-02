@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 
 type TypewriterProps = {
   text: string;
-  /** Index of the first character that is drawn as an outline instead of solid. */
-  outlineFrom?: number;
+  /** [start, end) character range drawn in the accent blue (the AI in sustAInIT). */
+  highlight?: [number, number];
   /** Milliseconds per character. */
   speed?: number;
   className?: string;
@@ -18,7 +18,7 @@ type TypewriterProps = {
  * - Without JavaScript the full text appears after 3 seconds (see .typing-ghost in globals.css).
  * The invisible "ghost" copy reserves the final size so the layout never jumps while typing.
  */
-export function Typewriter({ text, outlineFrom, speed = 60, className }: TypewriterProps) {
+export function Typewriter({ text, highlight, speed = 60, className }: TypewriterProps) {
   const [count, setCount] = useState(0);
   const [state, setState] = useState<"pending" | "running" | "done">("pending");
 
@@ -46,13 +46,14 @@ export function Typewriter({ text, outlineFrom, speed = 60, className }: Typewri
     return () => clearTimeout(timer);
   }, [text, speed]);
 
-  const split = outlineFrom ?? text.length;
   const typed = text.slice(0, count);
+  const [from, to] = highlight ?? [text.length, text.length];
 
   const render = (value: string) => (
     <>
-      {value.slice(0, split)}
-      {value.length > split ? <span className="text-outline">{value.slice(split)}</span> : null}
+      {value.slice(0, from)}
+      {value.length > from ? <span className="text-ai">{value.slice(from, to)}</span> : null}
+      {value.length > to ? value.slice(to) : null}
     </>
   );
 

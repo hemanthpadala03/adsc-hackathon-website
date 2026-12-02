@@ -135,9 +135,9 @@ export const faqs: FaqItem[] = [
   {
     id: "what",
     featured: true,
-    question: "What is the ADSC Hackathon?",
+    question: "What is sustAInIT?",
     answer:
-      "It is a large-scale interdisciplinary hackathon organised by the Aachen Data Science Club at RWTH Aachen University. Teams work on practical challenges that sit between sustainability, technology and real-world impact. The official event name has not been finalised. Until it is, this website uses ADSC Hackathon.",
+      "sustAInIT is a large-scale interdisciplinary hackathon organised by the Aachen Data Science Club at RWTH Aachen University. Teams work on practical challenges that sit between sustainability, technology and real-world impact.",
   },
   {
     id: "motto",
@@ -147,9 +147,9 @@ export const faqs: FaqItem[] = [
   },
   {
     id: "theme",
-    question: "What is sustAInIT?",
+    question: "What does the name mean?",
     answer:
-      "sustAInIT is a working theme. It may remain a theme or a motto rather than become the official name. It is not presented here as the confirmed title of the event.",
+      "The name joins sustainability with AI and IT, and the letters AI are highlighted in the logo. The subtitle is Interdisciplinary Hackathon for Sustainable Innovation.",
   },
   {
     id: "duration",

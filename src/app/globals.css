@@ -11,6 +11,8 @@
   --font-serif: var(--font-display), Arial, Helvetica, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-serif);
+  --font-wordmark: var(--font-wordmark), Poppins, Arial, sans-serif;
+  --color-ai: var(--ai);
   --color-rwth: var(--rwth);
   --color-turquoise: var(--turquoise);
   --color-petrol: var(--petrol);
@@ -66,7 +68,7 @@
   --card-foreground: #f4f7fb;
   --popover: #0b1118;
   --popover-foreground: #f4f7fb;
-  --primary: #00549f;
+  --primary: #2d64ee;
   --primary-foreground: #ffffff;
   --secondary: rgb(255 255 255 / 0.08);
   --secondary-foreground: #f4f7fb;
@@ -84,8 +86,10 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
+  /* sustAInIT logo palette: black, white, electric blue for "AI", blue-to-teal lines */
+  --ai: #4d8dff;
   /* BLUE TO BLACK: blue at the top, fading to black at the bottom of the page. */
-  --page-gradient: linear-gradient(180deg, #00549f 0%, #002a52 35%, #000 100%);
+  --page-gradient: linear-gradient(180deg, #0a3a82 0%, #04162f 40%, #000 100%);
   /* Official RWTH colours: Blau, Tuerkis, Gruen, Petrol, with tints */
   --rwth: #00549f;
   --rwth-10: #e8f1fa;
@@ -194,6 +198,19 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+}
+
+/* Flow lines: a bright streak travels left to right along each curve. */
+.flow-line {
+  stroke-dasharray: 160 1820;
+  stroke-dashoffset: 0;
+  animation: flow var(--dur, 10s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -1980;
+  }
 }
 
 /* Outlined letters (hollow, white stroke). */
@@ -376,6 +393,11 @@ button:hover > svg {
   }
   .typing-caret {
     animation: none;
+  }
+  .flow-line {
+    animation: none;
+    stroke-dasharray: none;
+    opacity: 0.6;
   }
   .marquee-track {
     animation: none;

@@ -25,11 +25,11 @@ export async function sendConfirmationEmail(to: string, name: string): Promise<v
       body: JSON.stringify({
         from,
         to,
-        subject: `Your registration for the ${siteConfig.name}`,
+        subject: `Your registration for ${siteConfig.name}`,
         text: [
           `Hi ${name},`,
           "",
-          `Thank you for registering for the ${siteConfig.name}. We received your payment and your place is confirmed.`,
+          `Thank you for registering for ${siteConfig.name}. We received your payment and your place is confirmed.`,
           "",
           "We will email you the date, venue and programme as soon as they are confirmed.",
           "",

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { BrandMark } from "@/components/shared/brand-mark";
 import { Container } from "@/components/shared/container";
+import { Wordmark } from "@/components/shared/wordmark";
 import { SpectrumRule } from "@/components/shared/spectrum-rule";
 import { footerNavigation, legalNavigation } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
@@ -15,7 +16,7 @@ export function SiteFooter() {
         <div>
           <div className="flex items-center gap-3">
             <BrandMark className="size-9" />
-            <p className="font-serif text-xl">{siteConfig.name}</p>
+            <Wordmark className="text-xl" />
           </div>
           <SpectrumRule className="mt-5" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-rwth-10">
@@ -90,7 +91,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-xs text-rwth-25">
           <p>
-            © {siteConfig.organiser}. The event name, date and venue are not yet final.
+            © {siteConfig.organiser}. The date and venue are not yet final.
           </p>
           <nav aria-label="Legal" className="flex gap-4">
             {legalNavigation.map((item) => (

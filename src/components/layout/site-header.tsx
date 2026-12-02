@@ -16,6 +16,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { mainNavigation, participationNav } from "@/config/navigation";
+import { Wordmark } from "@/components/shared/wordmark";
 import { siteConfig } from "@/config/site";
 
 function isActive(pathname: string, href: string) {
@@ -35,7 +36,7 @@ export function SiteHeader() {
           <BrandMark className="size-8" />
           <span className="leading-tight">
             <span className="block text-sm font-semibold text-foreground">
-              {siteConfig.name}
+              <Wordmark />
             </span>
             <span className="block text-xs text-muted-foreground">
               {siteConfig.organiser}
@@ -77,7 +78,7 @@ export function SiteHeader() {
           </SheetTrigger>
           <SheetContent side="right">
             <SheetTitle className="px-5 pt-5 font-serif text-xl">
-              {siteConfig.name}
+              <Wordmark />
             </SheetTitle>
             <nav aria-label="Mobile" className="flex flex-col px-3 pb-6">
               {[...mainNavigation, participationNav].map((item) => (

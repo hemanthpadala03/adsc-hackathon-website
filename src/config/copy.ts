@@ -20,7 +20,7 @@ export const aboutCopy: SectionCopy & { paragraphs: string[] } = {
   eyebrow: "Vision",
   title: "Technology with a purpose beyond the demo",
   paragraphs: [
-    `The ${siteConfig.name} brings together students, researchers and practitioners to work on problems where data and technology can make a tangible difference, with sustainability at the centre.`,
+    `${siteConfig.name} brings together students, researchers and practitioners to work on problems where data and technology can make a tangible difference, with sustainability at the centre.`,
     `It is organised by the ${siteConfig.organiser} at ${siteConfig.university}, and aims to connect academia, industry and society around shared, practical challenges.`,
     "Teams are mixed on purpose. Engineers, designers, scientists and people new to hackathons all have something to contribute.",
   ],
@@ -150,7 +150,7 @@ export const pageCopy: Record<
 > = {
   about: {
     metaTitle: "About",
-    metaDescription: `The vision behind the ${siteConfig.name}: sustainability, emerging technology and real-world impact.`,
+    metaDescription: `The vision behind ${siteConfig.name}: sustainability, emerging technology and real-world impact.`,
     eyebrow: "About",
     heading: siteConfig.motto,
     lede: siteConfig.description,
@@ -158,7 +158,7 @@ export const pageCopy: Record<
   challenges: {
     metaTitle: "Challenges",
     metaDescription:
-      "Practical, impact-driven challenges for the ADSC Hackathon. Briefs will be announced.",
+      "Practical, impact-driven challenges for sustAInIT. Briefs will be announced.",
     eyebrow: "Challenges",
     heading: "Real problems, practical briefs",
     lede: "Teams work on challenges with tangible impact. Briefs have not been published yet.",
@@ -166,7 +166,7 @@ export const pageCopy: Record<
   programme: {
     metaTitle: "Programme",
     metaDescription:
-      "The ADSC Hackathon programme. The schedule has not been published yet.",
+      "The sustAInIT programme. The schedule has not been published yet.",
     eyebrow: "Programme",
     heading: "Approximately 24 hours of hacking",
     lede: "The detailed programme is still being planned and will be published here.",
@@ -174,7 +174,7 @@ export const pageCopy: Record<
   sponsors: {
     metaTitle: "Sponsors and partners",
     metaDescription:
-      "Partner with the ADSC Hackathon. Sponsors have not been announced yet.",
+      "Partner with sustAInIT. Sponsors have not been announced yet.",
     eyebrow: "Sponsors",
     heading: "Support sustainable technology",
     lede: "The hackathon connects academia, industry and society. Partnership details and confirmed partners will be listed here.",
@@ -182,7 +182,7 @@ export const pageCopy: Record<
   faq: {
     metaTitle: "FAQ",
     metaDescription:
-      "Frequently asked questions about the ADSC Hackathon, based on confirmed information.",
+      "Frequently asked questions about sustAInIT, based on confirmed information.",
     eyebrow: "FAQ",
     heading: "Frequently asked questions",
     lede: "What is confirmed, and what is still open.",
@@ -190,7 +190,7 @@ export const pageCopy: Record<
   participation: {
     metaTitle: "Participation",
     metaDescription:
-      "Who can take part in the ADSC Hackathon and how registration will work. Registration is not open yet.",
+      "Who can take part in sustAInIT and how registration will work. Registration is not open yet.",
     eyebrow: "Participate",
     heading: "Take part",
     lede: "All experience levels are welcome and interdisciplinary teams are encouraged. Registration opens once the platform is confirmed.",

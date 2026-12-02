@@ -5,7 +5,7 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(
   "Imprint",
-  "Provider information for the ADSC Hackathon website.",
+  "Provider information for the sustAInIT website.",
   "/imprint",
 );
 

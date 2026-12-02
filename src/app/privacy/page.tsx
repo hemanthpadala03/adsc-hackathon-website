@@ -4,7 +4,7 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(
   "Privacy notice",
-  "How the ADSC Hackathon website handles personal data.",
+  "How the sustAInIT website handles personal data.",
   "/privacy",
 );
 

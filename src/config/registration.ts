@@ -18,7 +18,7 @@ export const registrationConfig = {
   openLabel: "Register",
   closedLabel: "Registration opening soon",
   ticket: {
-    name: "ADSC Hackathon participation",
+    name: "sustAInIT participation",
     priceCents: 2000,
     currency: "eur",
   },

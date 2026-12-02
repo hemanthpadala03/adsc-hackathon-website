@@ -1,10 +1,11 @@
 /**
  * Public identity for the hackathon website.
  * Change the name, motto and theme label here when the organisers confirm them.
- * Do not treat `themeLabel` as an official event name.
+ * 
  */
 export const siteConfig = {
-  name: "ADSC Hackathon",
+  name: "sustAInIT",
+  tagline: "Interdisciplinary Hackathon for Sustainable Innovation",
   organiser: "Aachen Data Science Club",
   organiserShort: "ADSC",
   university: "RWTH Aachen University",

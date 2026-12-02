@@ -10,7 +10,7 @@ import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(
   "Register",
-  "Register for the ADSC Hackathon.",
+  "Register for sustAInIT.",
   "/participation/register",
 );
 
