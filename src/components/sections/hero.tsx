@@ -4,7 +4,7 @@ import { cn } from "cn";
 
 import { Container } from "@/components/shared/container";
 import { FlowLines } from "@/components/shared/flow-lines";
-import { Typewriter } from "@/components/shared/typewriter";
+import { AnimatedLogo } from "@/components/shared/animated-logo";
 import { buttonVariants } from "@/components/ui/button";
 import { heroCopy } from "@/config/copy";
 import { siteConfig } from "@/config/site";
@@ -18,8 +18,8 @@ export function Hero() {
           <p className="text-sm font-medium tracking-wide text-rwth-25">
             {siteConfig.organiser} · {siteConfig.university}
           </p>
-          <h1 className="mt-5 font-wordmark text-6xl leading-[1.05] font-bold tracking-tight sm:text-7xl lg:text-8xl">
-            <Typewriter text={siteConfig.name} highlight={[4, 6]} />
+          <h1 className="mt-8 mb-2">
+            <AnimatedLogo className="h-auto w-full max-w-2xl" />
           </h1>
           <p className="mt-5 text-2xl font-medium text-rwth-25 sm:text-3xl">
             {siteConfig.tagline}

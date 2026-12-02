@@ -213,6 +213,48 @@ html {
   }
 }
 
+/* Logo intro (see components/shared/animated-logo.tsx): AI and IT first, then they
+   slide out to form the full logo while the wreath and the other letters appear. */
+.logo-letter {
+  animation: logo-move 1.5s cubic-bezier(0.65, 0, 0.2, 1) 1.4s both;
+}
+@keyframes logo-move {
+  from {
+    transform: var(--from);
+  }
+  to {
+    transform: none;
+  }
+}
+.logo-word {
+  animation: logo-fade 1s ease-out 2.2s both;
+}
+.logo-wreath {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-wreath 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 2.4s both;
+}
+@keyframes logo-fade {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes logo-wreath {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-60deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Outlined letters (hollow, white stroke). */
 .text-outline {
   color: transparent;
@@ -392,6 +434,11 @@ button:hover > svg {
     mask-image: none;
   }
   .typing-caret {
+    animation: none;
+  }
+  .logo-letter,
+  .logo-word,
+  .logo-wreath {
     animation: none;
   }
   .flow-line {
