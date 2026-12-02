@@ -216,7 +216,7 @@ html {
 /* Logo intro (see components/shared/animated-logo.tsx): AI and IT first, then they
    slide out to form the full logo while the wreath and the other letters appear. */
 .logo-letter {
-  animation: logo-move 1.5s cubic-bezier(0.65, 0, 0.2, 1) 1.4s both;
+  animation: logo-move 0.9s cubic-bezier(0.65, 0, 0.2, 1) 0.3s both;
 }
 @keyframes logo-move {
   from {
@@ -227,12 +227,12 @@ html {
   }
 }
 .logo-word {
-  animation: logo-fade 1s ease-out 2.2s both;
+  animation: logo-fade 0.6s ease-out 0.9s both;
 }
 .logo-wreath {
   transform-box: fill-box;
   transform-origin: center;
-  animation: logo-wreath 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 2.4s both;
+  animation: logo-wreath 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.8s both;
 }
 @keyframes logo-fade {
   from {

@@ -22,9 +22,9 @@ export function Hero() {
           <h1 className="mt-8 mb-2">
             <AnimatedLogo className="h-auto w-full max-w-2xl" />
           </h1>
-          {/* Typed once the logo has fully formed (the intro animation ends at about 3.8 s). */}
+          {/* Typed once the logo has fully formed (the intro animation ends at about 1.8 s). */}
           <p className="mt-6 text-2xl font-bold text-white sm:text-3xl">
-            <Typewriter text={siteConfig.motto} delay={3900} speed={55} />
+            <Typewriter text={siteConfig.motto} delay={1900} speed={60} />
           </p>
           <p className="mt-3 text-lg font-medium text-rwth-25 sm:text-xl">
             {siteConfig.tagline}
