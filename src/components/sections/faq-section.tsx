@@ -11,7 +11,7 @@ type Props = { preview?: boolean };
 export function FaqSection({ preview = false }: Props) {
   const items = preview ? faqs.slice(0, 5) : faqs;
   return (
-    <section aria-labelledby="faq-heading" className="bg-muted/60 py-20 md:py-28">
+    <section aria-labelledby="faq-heading" className="py-20 md:py-28">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
         <div>
           <SectionHeading

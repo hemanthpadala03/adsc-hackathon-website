@@ -39,7 +39,7 @@ export function ParticipationFull() {
       </section>
       <section
         aria-labelledby="participation-status-heading"
-        className="bg-muted/60 py-20 md:py-28"
+        className="py-20 md:py-28"
       >
         <Container className="grid gap-12 lg:grid-cols-2">
           <div className="space-y-4">

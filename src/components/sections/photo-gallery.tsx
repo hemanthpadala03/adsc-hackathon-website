@@ -17,7 +17,7 @@ export function PhotoGallery() {
   }
 
   return (
-    <section aria-labelledby="gallery-heading" className="bg-muted/60 py-20 md:py-28">
+    <section aria-labelledby="gallery-heading" className="py-20 md:py-28">
       <Container>
         <SectionHeading
           id="gallery-heading"

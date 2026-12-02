@@ -10,7 +10,7 @@ type Props = { showLink?: boolean };
 
 export function SponsorsSection({ showLink = false }: Props) {
   return (
-    <section aria-labelledby="sponsors-heading" className="bg-muted/60 py-20 md:py-28">
+    <section aria-labelledby="sponsors-heading" className="py-20 md:py-28">
       <Container>
         <SectionHeading
           id="sponsors-heading"

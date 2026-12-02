@@ -10,7 +10,7 @@ export function FaqTeaser() {
   const copy = faqCopy.teaser;
 
   return (
-    <section aria-labelledby="faq-heading" className="bg-muted/60 py-20 md:py-28">
+    <section aria-labelledby="faq-heading" className="py-20 md:py-28">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
         <div>
           <SectionHeading

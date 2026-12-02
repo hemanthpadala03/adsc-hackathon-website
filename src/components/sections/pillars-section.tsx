@@ -44,7 +44,7 @@ function PillarGraphic({ order }: { order: number }) {
 
 export function PillarsSection() {
   return (
-    <section aria-labelledby="pillars-heading" className="bg-muted/60 py-20 md:py-28">
+    <section aria-labelledby="pillars-heading" className="py-20 md:py-28">
       <Container>
         <SectionHeading
           id="pillars-heading"

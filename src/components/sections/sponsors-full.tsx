@@ -32,7 +32,7 @@ export function SponsorsFull() {
       </section>
       <section
         aria-labelledby="sponsors-slots-heading"
-        className="bg-muted/60 py-20 md:py-28"
+        className="py-20 md:py-28"
       >
         <Container>
           <h2

@@ -11,7 +11,7 @@ export function ChallengesSection({ showLink = false }: Props) {
   return (
     <section
       aria-labelledby="challenges-heading"
-      className="bg-muted/60 py-20 md:py-28"
+      className="py-20 md:py-28"
     >
       <Container>
         <SectionHeading

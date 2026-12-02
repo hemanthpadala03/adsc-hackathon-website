@@ -8,7 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-serif: var(--font-display), Arial, Helvetica, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-serif);
   --color-rwth: var(--rwth);
@@ -84,6 +84,8 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
+  /* BLUE TO BLACK: blue at the top, fading to black at the bottom of the page. */
+  --page-gradient: linear-gradient(180deg, #00549f 0%, #002a52 35%, #000 100%);
   /* Official RWTH colours: Blau, Tuerkis, Gruen, Petrol, with tints */
   --rwth: #00549f;
   --rwth-10: #e8f1fa;
@@ -148,17 +150,15 @@
   }
   body {
     @apply text-foreground;
-    /* Long gradient: RWTH blue at the top fading to black. Sections are transparent. */
-    background:
-      linear-gradient(
-        180deg,
-        #00549f 0,
-        #003d73 520px,
-        #001d3a 1500px,
-        #000 2800px
-      )
-      no-repeat,
-      #000;
+    /* One gradient over the whole page height, so there are no visible bands.
+       Branch variants only change --page-gradient. */
+    background: var(--page-gradient);
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
   html {
     @apply font-sans;
@@ -194,6 +194,43 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+}
+
+/* Outlined letters (hollow, white stroke). */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px #fff;
+  paint-order: stroke fill;
+}
+
+/* Typing effect (see components/shared/typewriter.tsx). */
+.typing-ghost {
+  visibility: hidden;
+  animation: ghost-fallback 0s linear 3s forwards;
+}
+@keyframes ghost-fallback {
+  to {
+    visibility: visible;
+  }
+}
+.typing[data-state="running"] .typing-ghost,
+.typing[data-state="done"] .typing-ghost {
+  animation: none;
+  visibility: hidden;
+}
+.typing-caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.9em;
+  margin-left: 0.06em;
+  vertical-align: -0.05em;
+  background: var(--rwth-50);
+  animation: caret-blink 0.8s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 /* Partner band: a row of logos that scrolls sideways, pausing on hover. */
@@ -336,6 +373,9 @@ button:hover > svg {
   }
   .marquee {
     mask-image: none;
+  }
+  .typing-caret {
+    animation: none;
   }
   .marquee-track {
     animation: none;

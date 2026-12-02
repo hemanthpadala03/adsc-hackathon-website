@@ -1,5 +1,6 @@
 import { Container } from "@/components/shared/container";
 import { SpectrumRule } from "@/components/shared/spectrum-rule";
+import { Typewriter } from "@/components/shared/typewriter";
 
 type PageHeroProps = {
   eyebrow: string;
@@ -9,11 +10,11 @@ type PageHeroProps = {
 
 export function PageHero({ eyebrow, title, lede }: PageHeroProps) {
   return (
-    <section className="border-b border-white/10 text-white">
+    <section className="text-white">
       <Container className="py-16 md:py-24">
         <p className="text-sm font-medium tracking-wide text-rwth-25">{eyebrow}</p>
         <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight break-words sm:text-5xl md:text-6xl">
-          {title}
+          <Typewriter text={title} />
         </h1>
         <SpectrumRule className="mt-6" />
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-rwth-10">{lede}</p>

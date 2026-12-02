@@ -4,20 +4,24 @@ import { cn } from "cn";
 
 import { Container } from "@/components/shared/container";
 import { Motto } from "@/components/shared/motto";
+import { Typewriter } from "@/components/shared/typewriter";
 import { buttonVariants } from "@/components/ui/button";
 import { heroCopy } from "@/config/copy";
 import { siteConfig } from "@/config/site";
 
 export function Hero() {
   return (
-    <section className="border-b border-white/10 text-white">
+    <section className="text-white">
       <Container className="py-20 md:py-28">
         <div className="reveal max-w-3xl">
           <p className="text-sm font-medium tracking-wide text-rwth-25">
             {siteConfig.organiser} · {siteConfig.university}
           </p>
           <h1 className="mt-5 font-serif text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-            {siteConfig.name}
+            <Typewriter
+              text={siteConfig.name}
+              outlineFrom={siteConfig.name.indexOf(" ") + 1}
+            />
           </h1>
           <Motto tone="inverse" className="mt-5 text-3xl sm:text-4xl md:text-4xl" />
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-rwth-10">
