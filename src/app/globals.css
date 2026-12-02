@@ -88,8 +88,8 @@
   --radius: 0.625rem;
   /* sustAInIT logo palette: black, white, electric blue for "AI", blue-to-teal lines */
   --ai: #4d8dff;
-  /* BLUE TO BLACK: blue at the top, fading to black at the bottom of the page. */
-  --page-gradient: linear-gradient(180deg, #0a3a82 0%, #04162f 40%, #000 100%);
+  /* BLACK TO BLUE: black at the top, fading to blue at the bottom of the page. */
+  --page-gradient: linear-gradient(180deg, #000 0%, #04162f 60%, #0a3a82 100%);
   /* Official RWTH colours: Blau, Tuerkis, Gruen, Petrol, with tints */
   --rwth: #00549f;
   --rwth-10: #e8f1fa;
