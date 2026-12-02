@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { BrandMark } from "@/components/shared/brand-mark";
 import { Container } from "@/components/shared/container";
-import { Wordmark } from "@/components/shared/wordmark";
 import { SpectrumRule } from "@/components/shared/spectrum-rule";
 import { footerNavigation, legalNavigation } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
@@ -14,10 +12,14 @@ export function SiteFooter() {
     <footer className="text-white">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-3">
-            <BrandMark className="size-9" />
-            <Wordmark className="text-xl" />
-          </div>
+          <Image
+            src="/images/logo-sustainit.svg"
+            alt={siteConfig.name}
+            width={1211}
+            height={217}
+            unoptimized
+            className="h-12 w-auto"
+          />
           <SpectrumRule className="mt-5" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-rwth-10">
             Organised by the {siteConfig.organiser} ({siteConfig.organiserShort}) at{" "}

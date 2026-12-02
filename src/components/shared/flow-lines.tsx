@@ -16,8 +16,9 @@ const curves = [
 export function FlowLines({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 1440 360"
+      viewBox="0 -60 1440 420"
       preserveAspectRatio="xMidYMax slice"
+      style={{ overflow: "visible" }}
       aria-hidden="true"
       focusable="false"
       className={className}

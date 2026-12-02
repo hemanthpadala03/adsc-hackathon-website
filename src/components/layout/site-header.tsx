@@ -1,11 +1,11 @@
 "use client";
 
 import { Menu } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
 
-import { BrandMark } from "@/components/shared/brand-mark";
 import { Container } from "@/components/shared/container";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -16,7 +16,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { mainNavigation, participationNav } from "@/config/navigation";
-import { Wordmark } from "@/components/shared/wordmark";
 import { siteConfig } from "@/config/site";
 
 function isActive(pathname: string, href: string) {
@@ -33,15 +32,15 @@ export function SiteHeader() {
           href="/"
           className="flex items-center gap-3 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <BrandMark className="size-8" />
-          <span className="leading-tight">
-            <span className="block text-sm font-semibold text-foreground">
-              <Wordmark />
-            </span>
-            <span className="block text-xs text-muted-foreground">
-              {siteConfig.organiser}
-            </span>
-          </span>
+          <Image
+            src="/images/logo-sustainit.svg"
+            alt={siteConfig.name}
+            width={1211}
+            height={217}
+            unoptimized
+            priority
+            className="h-8 w-auto"
+          />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -77,8 +76,15 @@ export function SiteHeader() {
             <Menu aria-hidden />
           </SheetTrigger>
           <SheetContent side="right">
-            <SheetTitle className="px-5 pt-5 font-serif text-xl">
-              <Wordmark />
+            <SheetTitle className="px-5 pt-5">
+              <Image
+                src="/images/logo-sustainit.svg"
+                alt={siteConfig.name}
+                width={1211}
+                height={217}
+                unoptimized
+                className="h-8 w-auto"
+              />
             </SheetTitle>
             <nav aria-label="Mobile" className="flex flex-col px-3 pb-6">
               {[...mainNavigation, participationNav].map((item) => (
