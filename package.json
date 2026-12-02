@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "db:init": "node --env-file=.env.local scripts/init-db.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
