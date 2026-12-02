@@ -8,6 +8,8 @@ type TypewriterProps = {
   highlight?: [number, number];
   /** Milliseconds per character. */
   speed?: number;
+  /** Milliseconds to wait before typing starts (e.g. until an intro animation has finished). */
+  delay?: number;
   className?: string;
 };
 
@@ -18,7 +20,7 @@ type TypewriterProps = {
  * - Without JavaScript the full text appears after 3 seconds (see .typing-ghost in globals.css).
  * The invisible "ghost" copy reserves the final size so the layout never jumps while typing.
  */
-export function Typewriter({ text, highlight, speed = 60, className }: TypewriterProps) {
+export function Typewriter({ text, highlight, speed = 60, delay, className }: TypewriterProps) {
   const [count, setCount] = useState(0);
   const [state, setState] = useState<"pending" | "running" | "done">("pending");
 
@@ -42,9 +44,9 @@ export function Typewriter({ text, highlight, speed = 60, className }: Typewrite
         timer = setTimeout(() => setState("done"), 1400);
       }
     };
-    timer = setTimeout(tick, 350);
+    timer = setTimeout(tick, delay ?? 350);
     return () => clearTimeout(timer);
-  }, [text, speed]);
+  }, [text, speed, delay]);
 
   const typed = text.slice(0, count);
   const [from, to] = highlight ?? [text.length, text.length];
@@ -60,12 +62,18 @@ export function Typewriter({ text, highlight, speed = 60, className }: Typewrite
   return (
     <span className={`typing relative block ${className ?? ""}`} data-state={state}>
       <span className="sr-only">{text}</span>
-      <span aria-hidden="true" className="typing-ghost block">
+      <span
+        aria-hidden="true"
+        className="typing-ghost block"
+        style={{ animationDelay: `${3000 + (delay ?? 0)}ms` }}
+      >
         {render(text)}
       </span>
       <span aria-hidden="true" className="absolute inset-0 block">
         {render(typed)}
-        {state !== "done" ? <span className="typing-caret" /> : null}
+        {state === "running" || (state === "pending" && delay === undefined) ? (
+          <span className="typing-caret" />
+        ) : null}
       </span>
     </span>
   );

@@ -4,6 +4,7 @@ import { cn } from "cn";
 
 import { Container } from "@/components/shared/container";
 import { FlowLines } from "@/components/shared/flow-lines";
+import { Typewriter } from "@/components/shared/typewriter";
 import { AnimatedLogo } from "@/components/shared/animated-logo";
 import { buttonVariants } from "@/components/ui/button";
 import { heroCopy } from "@/config/copy";
@@ -21,7 +22,11 @@ export function Hero() {
           <h1 className="mt-8 mb-2">
             <AnimatedLogo className="h-auto w-full max-w-2xl" />
           </h1>
-          <p className="mt-5 text-2xl font-medium text-rwth-25 sm:text-3xl">
+          {/* Typed once the logo has fully formed (the intro animation ends at about 3.8 s). */}
+          <p className="mt-6 text-2xl font-bold text-white sm:text-3xl">
+            <Typewriter text={siteConfig.motto} delay={3900} speed={55} />
+          </p>
+          <p className="mt-3 text-lg font-medium text-rwth-25 sm:text-xl">
             {siteConfig.tagline}
           </p>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-rwth-10">
