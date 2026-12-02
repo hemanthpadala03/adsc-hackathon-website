@@ -84,8 +84,8 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  /* BLUE TO BLACK: blue at the top, fading to black at the bottom of the page. */
-  --page-gradient: linear-gradient(180deg, #00549f 0%, #002a52 35%, #000 100%);
+  /* BLACK TO BLUE: black at the top, fading to blue at the bottom of the page. */
+  --page-gradient: linear-gradient(180deg, #000 0%, #002a52 65%, #00549f 100%);
   /* Official RWTH colours: Blau, Tuerkis, Gruen, Petrol, with tints */
   --rwth: #00549f;
   --rwth-10: #e8f1fa;
