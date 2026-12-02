@@ -26,7 +26,7 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-black/60 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-6">
         <Link
           href="/"
@@ -50,8 +50,8 @@ export function SiteHeader() {
               href={item.href}
               aria-current={isActive(pathname, item.href) ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-rwth focus-visible:ring-3 focus-visible:ring-ring/50 outline-none",
-                isActive(pathname, item.href) && "font-medium text-rwth",
+                "rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-rwth-50 focus-visible:ring-3 focus-visible:ring-ring/50 outline-none",
+                isActive(pathname, item.href) && "font-medium text-rwth-50",
               )}
             >
               {item.label}
@@ -87,7 +87,7 @@ export function SiteHeader() {
                   render={<Link href={item.href} />}
                   className={cn(
                     "rounded-md px-3 py-3 text-base text-foreground hover:bg-muted",
-                    isActive(pathname, item.href) && "font-medium text-rwth",
+                    isActive(pathname, item.href) && "font-medium text-rwth-50",
                   )}
                 >
                   {item.label}

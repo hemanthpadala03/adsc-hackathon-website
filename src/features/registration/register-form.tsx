@@ -10,7 +10,7 @@ import { experienceLevels } from "@/features/registration/schema";
 const initialState: RegisterState = {};
 
 const inputClass =
-  "h-11 w-full rounded-lg border border-border bg-white px-3 text-base text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive";
+  "h-11 w-full rounded-lg border border-border bg-white/5 px-3 text-base text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive";
 
 type FieldProps = {
   id: string;
@@ -196,7 +196,7 @@ export function RegisterForm({ priceLabel }: { priceLabel: string }) {
           />
           <label htmlFor="consent" className="text-sm leading-relaxed text-foreground">
             I have read the{" "}
-            <Link href="/privacy" className="text-rwth underline underline-offset-4">
+            <Link href="/privacy" className="text-rwth-50 underline underline-offset-4">
               privacy notice
             </Link>{" "}
             and agree that my details are stored to organise the event.

@@ -10,7 +10,7 @@ import { socialLinks } from "@/config/social";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-rwth text-white">
+    <footer className="border-t border-white/10 bg-black/60 text-white">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-3">

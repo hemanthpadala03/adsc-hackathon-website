@@ -210,3 +210,8 @@ export const galleryCopy = {
   title: "Built by people, together",
   lede: "A hackathon is mostly conversation: students, researchers and practitioners from different fields working through one problem at the same table. These photos are stand-ins until we add our own from ADSC events.",
 };
+
+export const partnerBandCopy = {
+  label: "Partners and supporters",
+  note: "Placeholder logos. Confirmed partners will appear here.",
+};

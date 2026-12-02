@@ -1,7 +1,7 @@
 import { siteConfig } from "@/config/site";
 import { cn } from "cn";
 
-const inkTones = ["text-rwth", "text-petrol", "text-rwth"] as const;
+const inkTones = ["text-rwth-50", "text-turquoise-50", "text-rwth-50"] as const;
 const inverseTones = ["text-rwth-25", "text-turquoise-50", "text-green-50"] as const;
 
 type MottoProps = {

@@ -27,7 +27,7 @@ export default function RegistrationSuccessPage() {
           </p>
           <Link
             href="/"
-            className="text-sm font-medium text-rwth underline underline-offset-4"
+            className="text-sm font-medium text-rwth-50 underline underline-offset-4"
           >
             Back to the home page
           </Link>

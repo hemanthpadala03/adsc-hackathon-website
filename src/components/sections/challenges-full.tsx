@@ -22,11 +22,11 @@ export function ChallengesFull() {
               key={challenge.id}
               className="grid gap-4 py-10 md:grid-cols-[8rem_1fr] md:gap-10"
             >
-              <span className="font-serif text-4xl text-petrol">
+              <span className="font-serif text-4xl text-turquoise-50">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div>
-                <p className="text-xs font-medium tracking-wide text-petrol uppercase">
+                <p className="text-xs font-medium tracking-wide text-turquoise-50 uppercase">
                   {challenge.statusLabel}
                 </p>
                 <h3 className="mt-2 font-serif text-3xl text-foreground">

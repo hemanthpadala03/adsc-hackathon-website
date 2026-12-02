@@ -4,6 +4,7 @@ import { FaqTeaser } from "@/components/sections/faq-teaser";
 import { Hero } from "@/components/sections/hero";
 import { HighlightsSection } from "@/components/sections/highlights-section";
 import { ParticipationTeaser } from "@/components/sections/participation-teaser";
+import { PartnerBand } from "@/components/sections/partner-band";
 import { PhotoGallery } from "@/components/sections/photo-gallery";
 import { PillarsSection } from "@/components/sections/pillars-section";
 import { ProgrammeTeaser } from "@/components/sections/programme-teaser";
@@ -14,6 +15,7 @@ export default function Home() {
     <>
       <Hero />
       <AboutSection />
+      <PartnerBand />
       <PillarsSection />
       <HighlightsSection />
       <PhotoGallery />

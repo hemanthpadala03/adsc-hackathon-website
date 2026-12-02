@@ -21,7 +21,7 @@ export function SponsorsTeaser() {
           {sponsorSlots.map((slot) => (
             <li
               key={slot.id}
-              className="flex h-20 items-center justify-center rounded-lg border border-dashed border-foreground/25 bg-white text-sm text-muted-foreground"
+              className="flex h-20 items-center justify-center rounded-lg border border-dashed border-foreground/25 bg-white/5 text-sm text-muted-foreground"
             >
               {slot.label}
             </li>

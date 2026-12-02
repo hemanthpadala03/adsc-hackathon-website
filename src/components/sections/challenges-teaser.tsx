@@ -26,8 +26,8 @@ export function ChallengesTeaser() {
           {featured.map((challenge, index) => (
             <li key={challenge.id}>
               <Reveal delay={index * 100} className="h-full">
-                <div className="lift h-full rounded-xl border border-dashed border-foreground/25 bg-white p-6">
-                  <p className="text-xs font-medium tracking-wide text-petrol uppercase">
+                <div className="lift h-full rounded-xl border border-dashed border-foreground/25 bg-white/5 p-6">
+                  <p className="text-xs font-medium tracking-wide text-turquoise-50 uppercase">
                     {challenge.statusLabel}
                   </p>
                   <h3 className="mt-3 font-serif text-2xl text-foreground">

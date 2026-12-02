@@ -27,16 +27,16 @@ function PillarGraphic({ order }: { order: number }) {
         strokeLinecap="round"
       />
       <g className="pillar-shaft">
-        <rect x="14" y="52" width="28" height="76" fill="var(--rwth-25)" />
+        <rect x="14" y="52" width="28" height="76" fill="var(--rwth)" />
         <path d="M21 52v76M28 52v76M35 52v76" stroke="var(--rwth-50)" strokeWidth="1.5" />
       </g>
       <g className="pillar-capital">
-        <rect x="8" y="40" width="40" height="7" rx="1.5" fill="var(--rwth)" />
-        <rect x="12" y="47" width="32" height="5" rx="1" fill="var(--rwth)" />
+        <rect x="8" y="40" width="40" height="7" rx="1.5" fill="var(--rwth-50)" />
+        <rect x="12" y="47" width="32" height="5" rx="1" fill="var(--rwth-50)" />
       </g>
       <g className="pillar-base">
-        <rect x="10" y="128" width="36" height="5" rx="1" fill="var(--rwth)" />
-        <rect x="6" y="133" width="44" height="6" rx="1.5" fill="var(--rwth)" />
+        <rect x="10" y="128" width="36" height="5" rx="1" fill="var(--rwth-50)" />
+        <rect x="6" y="133" width="44" height="6" rx="1.5" fill="var(--rwth-50)" />
       </g>
     </svg>
   );
@@ -60,7 +60,7 @@ export function PillarsSection() {
               >
                 <PillarGraphic order={index} />
                 <div>
-                  <span className="inline-block font-serif text-3xl text-petrol transition-transform duration-300 group-hover:translate-x-1">
+                  <span className="inline-block font-serif text-3xl text-turquoise-50 transition-transform duration-300 group-hover:translate-x-1">
                     {pillar.index}
                   </span>
                   <h3 className="mt-3 text-xl font-semibold text-foreground">

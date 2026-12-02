@@ -23,7 +23,7 @@ export function ParticipationFull() {
           <ol className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             {participationSteps.map((step, index) => (
               <li key={step.title} className="border-t border-foreground/15 pt-6">
-                <span className="font-serif text-3xl text-petrol">
+                <span className="font-serif text-3xl text-turquoise-50">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-3 text-xl font-semibold text-foreground">

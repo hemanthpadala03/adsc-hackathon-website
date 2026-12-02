@@ -35,7 +35,7 @@ export default function RegisterPage() {
               {!isDatabaseConfigured() || !isStripeConfigured() ? (
                 <p
                   role="note"
-                  className="mb-8 rounded-lg border border-petrol/40 bg-rwth-10 px-4 py-3 text-sm text-foreground"
+                  className="mb-8 rounded-lg border border-petrol/40 bg-rwth/25 px-4 py-3 text-sm text-foreground"
                 >
                   <strong>Preview.</strong> This form is not connected to payments yet,
                   so nothing you enter is saved and no payment is taken.
@@ -55,7 +55,7 @@ export default function RegisterPage() {
               </p>
               <Link
                 href="/participation"
-                className="text-sm font-medium text-rwth underline underline-offset-4"
+                className="text-sm font-medium text-rwth-50 underline underline-offset-4"
               >
                 Back to participation
               </Link>

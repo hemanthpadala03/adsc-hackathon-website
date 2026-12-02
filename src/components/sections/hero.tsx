@@ -10,7 +10,7 @@ import { siteConfig } from "@/config/site";
 
 export function Hero() {
   return (
-    <section className="border-b border-white/10 bg-rwth text-white">
+    <section className="border-b border-white/10 text-white">
       <Container className="py-20 md:py-28">
         <div className="reveal max-w-3xl">
           <p className="text-sm font-medium tracking-wide text-rwth-25">

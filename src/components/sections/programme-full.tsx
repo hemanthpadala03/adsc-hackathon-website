@@ -20,7 +20,7 @@ export function ProgrammeFull() {
           <ol className="mt-12 space-y-8 border-l border-foreground/15 pl-8">
             {schedule.map((item) => (
               <li key={item.id}>
-                <p className="text-sm font-medium text-petrol">
+                <p className="text-sm font-medium text-turquoise-50">
                   {item.time ?? "Time to be confirmed"}
                 </p>
                 <h3 className="mt-1 font-serif text-2xl text-foreground">
@@ -42,7 +42,7 @@ export function ProgrammeFull() {
                 key={stage}
                 className="rounded-xl border border-dashed border-foreground/25 p-6"
               >
-                <span className="font-serif text-3xl text-petrol">
+                <span className="font-serif text-3xl text-turquoise-50">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-3 font-serif text-2xl text-foreground">{stage}</h3>

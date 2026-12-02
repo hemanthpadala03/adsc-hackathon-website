@@ -11,7 +11,7 @@ export function MoreLink({
   return (
     <Link
       href={href}
-      className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-rwth underline-offset-4 hover:underline"
+      className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-rwth-50 underline-offset-4 hover:underline"
     >
       {children} <ArrowRight className="size-4" aria-hidden />
     </Link>

@@ -18,7 +18,7 @@ export function HighlightsSection() {
             <Reveal
               key={item.title}
               delay={index * 120}
-              className="h-full rounded-r-lg border-l-2 border-turquoise py-1 pl-5 hover:border-rwth hover:bg-rwth-10"
+              className="h-full rounded-r-lg border-l-2 border-turquoise py-1 pl-5 hover:border-rwth-50 hover:bg-white/10"
             >
               <dt className="font-serif text-2xl text-foreground">{item.title}</dt>
               <dd className="mt-3 text-sm leading-relaxed text-muted-foreground">
