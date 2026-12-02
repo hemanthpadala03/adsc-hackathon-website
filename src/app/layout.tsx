@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Arimo, Geist, Geist_Mono, Poppins } from "next/font/google";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ScrollProgress } from "@/components/shared/scroll-effects";
 import { siteConfig } from "@/config/site";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -10,8 +11,14 @@ import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const wordmark = Poppins({
+  variable: "--font-wordmark",
+  weight: ["600", "700"],
+  subsets: ["latin"],
+});
+const display = Arimo({
+  variable: "--font-display",
+  weight: ["400", "700"],
   subsets: ["latin"],
   style: ["normal", "italic"],
 });
@@ -39,14 +46,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07243d",
+  themeColor: "#050a14",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${wordmark.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
         <a
@@ -55,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <ScrollProgress />
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}

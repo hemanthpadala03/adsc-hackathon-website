@@ -11,7 +11,7 @@ export function ChallengesSection({ showLink = false }: Props) {
   return (
     <section
       aria-labelledby="challenges-heading"
-      className="bg-muted/60 py-20 md:py-28"
+      className="py-20 md:py-28"
     >
       <Container>
         <SectionHeading
@@ -24,9 +24,9 @@ export function ChallengesSection({ showLink = false }: Props) {
           {challenges.map((challenge) => (
             <li
               key={challenge.id}
-              className="rounded-xl border border-dashed border-foreground/25 bg-white p-6 transition-colors hover:border-turquoise"
+              className="rounded-xl border border-dashed border-foreground/25 bg-white/5 p-6 transition-colors hover:border-turquoise"
             >
-              <p className="text-xs font-medium tracking-wide text-teal uppercase">
+              <p className="text-xs font-medium tracking-wide text-turquoise-50 uppercase">
                 {challenge.statusLabel}
               </p>
               <h3 className="mt-3 font-serif text-2xl text-foreground">
@@ -41,7 +41,7 @@ export function ChallengesSection({ showLink = false }: Props) {
         {showLink ? (
           <Link
             href="/challenges"
-            className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-rwth underline-offset-4 hover:underline"
+            className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-rwth-50 underline-offset-4 hover:underline"
           >
             About the challenges <ArrowRight className="size-4" aria-hidden />
           </Link>

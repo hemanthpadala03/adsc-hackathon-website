@@ -1,22 +1,21 @@
-import { ProgrammeSection } from "@/components/sections/programme-section";
+import { ProgrammeFull } from "@/components/sections/programme-full";
 import { PageHero } from "@/components/shared/page-hero";
+import { pageCopy } from "@/config/copy";
 import { createMetadata } from "@/lib/metadata";
 
+const copy = pageCopy.programme;
+
 export const metadata = createMetadata(
-  "Programme",
-  "The ADSC Hackathon programme. The schedule has not been published yet.",
+  copy.metaTitle,
+  copy.metaDescription,
   "/programme",
 );
 
 export default function ProgrammePage() {
   return (
     <>
-      <PageHero
-        eyebrow="Programme"
-        title="Approximately 24 hours of hacking"
-        lede="The detailed programme is still being planned and will be published here."
-      />
-      <ProgrammeSection />
+      <PageHero eyebrow={copy.eyebrow} title={copy.heading} lede={copy.lede} />
+      <ProgrammeFull />
     </>
   );
 }

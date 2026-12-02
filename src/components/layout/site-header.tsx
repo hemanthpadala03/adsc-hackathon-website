@@ -1,11 +1,11 @@
 "use client";
 
 import { Menu } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
 
-import { BrandMark } from "@/components/shared/brand-mark";
 import { Container } from "@/components/shared/container";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -26,21 +26,21 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-40 bg-black/30 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-6">
         <Link
           href="/"
           className="flex items-center gap-3 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <BrandMark className="size-8" />
-          <span className="leading-tight">
-            <span className="block text-sm font-semibold text-foreground">
-              {siteConfig.name}
-            </span>
-            <span className="block text-xs text-muted-foreground">
-              {siteConfig.organiser}
-            </span>
-          </span>
+          <Image
+            src="/images/logo-sustainit.svg"
+            alt={siteConfig.name}
+            width={1211}
+            height={217}
+            unoptimized
+            priority
+            className="h-8 w-auto"
+          />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -50,8 +50,8 @@ export function SiteHeader() {
               href={item.href}
               aria-current={isActive(pathname, item.href) ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-rwth focus-visible:ring-3 focus-visible:ring-ring/50 outline-none",
-                isActive(pathname, item.href) && "font-medium text-rwth",
+                "rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-rwth-50 focus-visible:ring-3 focus-visible:ring-ring/50 outline-none",
+                isActive(pathname, item.href) && "font-medium text-rwth-50",
               )}
             >
               {item.label}
@@ -76,8 +76,15 @@ export function SiteHeader() {
             <Menu aria-hidden />
           </SheetTrigger>
           <SheetContent side="right">
-            <SheetTitle className="px-5 pt-5 font-serif text-xl">
-              {siteConfig.name}
+            <SheetTitle className="px-5 pt-5">
+              <Image
+                src="/images/logo-sustainit.svg"
+                alt={siteConfig.name}
+                width={1211}
+                height={217}
+                unoptimized
+                className="h-8 w-auto"
+              />
             </SheetTitle>
             <nav aria-label="Mobile" className="flex flex-col px-3 pb-6">
               {[...mainNavigation, participationNav].map((item) => (
@@ -87,7 +94,7 @@ export function SiteHeader() {
                   render={<Link href={item.href} />}
                   className={cn(
                     "rounded-md px-3 py-3 text-base text-foreground hover:bg-muted",
-                    isActive(pathname, item.href) && "font-medium text-rwth",
+                    isActive(pathname, item.href) && "font-medium text-rwth-50",
                   )}
                 >
                   {item.label}

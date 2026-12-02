@@ -1,22 +1,17 @@
-import { FaqSection } from "@/components/sections/faq-section";
+import { FaqFull } from "@/components/sections/faq-full";
 import { PageHero } from "@/components/shared/page-hero";
+import { pageCopy } from "@/config/copy";
 import { createMetadata } from "@/lib/metadata";
 
-export const metadata = createMetadata(
-  "FAQ",
-  "Frequently asked questions about the ADSC Hackathon, based on confirmed information.",
-  "/faq",
-);
+const copy = pageCopy.faq;
+
+export const metadata = createMetadata(copy.metaTitle, copy.metaDescription, "/faq");
 
 export default function FaqPage() {
   return (
     <>
-      <PageHero
-        eyebrow="FAQ"
-        title="Frequently asked questions"
-        lede="What is confirmed, and what is still open."
-      />
-      <FaqSection />
+      <PageHero eyebrow={copy.eyebrow} title={copy.heading} lede={copy.lede} />
+      <FaqFull />
     </>
   );
 }

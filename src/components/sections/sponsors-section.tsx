@@ -10,7 +10,7 @@ type Props = { showLink?: boolean };
 
 export function SponsorsSection({ showLink = false }: Props) {
   return (
-    <section aria-labelledby="sponsors-heading" className="bg-muted/60 py-20 md:py-28">
+    <section aria-labelledby="sponsors-heading" className="py-20 md:py-28">
       <Container>
         <SectionHeading
           id="sponsors-heading"
@@ -22,7 +22,7 @@ export function SponsorsSection({ showLink = false }: Props) {
           {sponsorSlots.map((slot) => (
             <li
               key={slot.id}
-              className="flex h-28 items-center justify-center rounded-lg border border-dashed border-foreground/25 bg-white text-sm text-muted-foreground"
+              className="flex h-28 items-center justify-center rounded-lg border border-dashed border-foreground/25 bg-white/5 text-sm text-muted-foreground"
             >
               {slot.label}
             </li>
@@ -33,7 +33,7 @@ export function SponsorsSection({ showLink = false }: Props) {
             <>
               Partnership enquiries:{" "}
               <a
-                className="font-medium text-rwth underline underline-offset-4"
+                className="font-medium text-rwth-50 underline underline-offset-4"
                 href={`mailto:${siteConfig.contactEmail}`}
               >
                 {siteConfig.contactEmail}
@@ -46,7 +46,7 @@ export function SponsorsSection({ showLink = false }: Props) {
         {showLink ? (
           <Link
             href="/sponsors"
-            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-rwth underline-offset-4 hover:underline"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-rwth-50 underline-offset-4 hover:underline"
           >
             Partnering with us <ArrowRight className="size-4" aria-hidden />
           </Link>

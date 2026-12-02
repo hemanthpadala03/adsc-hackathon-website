@@ -23,7 +23,7 @@ export function ProgrammeSection({ showLink = false }: Props) {
           {showLink ? (
             <Link
               href="/programme"
-              className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-rwth underline-offset-4 hover:underline"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-rwth-50 underline-offset-4 hover:underline"
             >
               Programme page <ArrowRight className="size-4" aria-hidden />
             </Link>
@@ -33,7 +33,7 @@ export function ProgrammeSection({ showLink = false }: Props) {
           <ol className="space-y-6 border-l border-foreground/15 pl-6">
             {schedule.map((item) => (
               <li key={item.id}>
-                <p className="text-sm font-medium text-teal">
+                <p className="text-sm font-medium text-turquoise-50">
                   {item.time ?? "Time to be confirmed"}
                 </p>
                 <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>

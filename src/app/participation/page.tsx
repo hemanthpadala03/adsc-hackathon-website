@@ -1,22 +1,21 @@
-import { ParticipationSection } from "@/components/sections/participation-section";
+import { ParticipationFull } from "@/components/sections/participation-full";
 import { PageHero } from "@/components/shared/page-hero";
+import { pageCopy } from "@/config/copy";
 import { createMetadata } from "@/lib/metadata";
 
+const copy = pageCopy.participation;
+
 export const metadata = createMetadata(
-  "Participation",
-  "Who can take part in the ADSC Hackathon and how registration will work. Registration is not open yet.",
+  copy.metaTitle,
+  copy.metaDescription,
   "/participation",
 );
 
 export default function ParticipationPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Participate"
-        title="Take part"
-        lede="All experience levels are welcome and interdisciplinary teams are encouraged. Registration opens once the platform is confirmed."
-      />
-      <ParticipationSection />
+      <PageHero eyebrow={copy.eyebrow} title={copy.heading} lede={copy.lede} />
+      <ParticipationFull />
     </>
   );
 }

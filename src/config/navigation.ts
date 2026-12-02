@@ -15,3 +15,8 @@ export const participationNav: NavItem = {
 };
 
 export const footerNavigation: NavItem[] = [...mainNavigation, participationNav];
+
+export const legalNavigation: NavItem[] = [
+  { href: "/privacy", label: "Privacy notice" },
+  { href: "/imprint", label: "Imprint" },
+];

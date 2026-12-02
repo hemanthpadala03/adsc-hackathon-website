@@ -16,16 +16,20 @@ export default function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "center",
         padding: 80,
-        background: "#07243d",
+        background: "#050a14",
         color: "white",
       }}
     >
-      <div style={{ fontSize: 28, color: "#c7ebe6" }}>
+      <div style={{ fontSize: 28, color: "#c7ddf2" }}>
         {`${siteConfig.organiser} · ${siteConfig.university}`}
       </div>
-      <div style={{ fontSize: 96, marginTop: 24 }}>{siteConfig.name}</div>
-      <div style={{ fontSize: 44, marginTop: 24, color: "#8dceab" }}>
-        {siteConfig.motto}
+      <div style={{ display: "flex", fontSize: 120, marginTop: 24, fontWeight: 700 }}>
+        <span>sust</span>
+        <span style={{ color: "#4d8dff" }}>AI</span>
+        <span>nIT</span>
+      </div>
+      <div style={{ fontSize: 40, marginTop: 24, color: "#c7ddf2" }}>
+        {siteConfig.tagline}
       </div>
       <div
         style={{
@@ -33,7 +37,7 @@ export default function OpengraphImage() {
           height: 8,
           width: 240,
           borderRadius: 4,
-          background: "linear-gradient(90deg, #00549f, #1fb5b0, #4caf6e)",
+          background: "linear-gradient(90deg, #2d64ee, #3aa0ff, #19c3b0)",
         }}
       />
     </div>,

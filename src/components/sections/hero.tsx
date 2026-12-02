@@ -3,59 +3,57 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "cn";
 
 import { Container } from "@/components/shared/container";
-import { FieldIllustration } from "@/components/shared/field-illustration";
-import { Motto } from "@/components/shared/motto";
+import { FlowLines } from "@/components/shared/flow-lines";
+import { Typewriter } from "@/components/shared/typewriter";
+import { AnimatedLogo } from "@/components/shared/animated-logo";
 import { buttonVariants } from "@/components/ui/button";
+import { heroCopy } from "@/config/copy";
 import { siteConfig } from "@/config/site";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-rwth via-teal to-green text-white">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_85%_20%,rgba(31,181,176,0.22),transparent),radial-gradient(50%_60%_at_5%_100%,rgba(0,84,159,0.45),transparent)]"
-      />
-      <Container className="relative grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="reveal">
-          <p className="text-sm font-medium tracking-wide text-[#c7ebe6]">
+    <section className="relative overflow-hidden text-white">
+      <FlowLines className="pointer-events-none absolute inset-x-0 bottom-0 h-72 w-full select-none md:h-96" />
+      <Container className="relative z-10 pt-20 pb-40 md:pt-28 md:pb-56">
+        <div className="reveal max-w-3xl">
+          <p className="text-sm font-medium tracking-wide text-rwth-25">
             {siteConfig.organiser} · {siteConfig.university}
           </p>
-          <h1 className="mt-5 font-serif text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-            {siteConfig.name}
+          <h1 className="mt-8 mb-2">
+            <AnimatedLogo className="h-auto w-full max-w-2xl" />
           </h1>
-          <Motto tone="inverse" className="mt-5 text-3xl sm:text-4xl md:text-4xl" />
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#d5e2ea]">
-            A large-scale, interdisciplinary hackathon about technology that serves
-            people and the planet. Approximately 24 hours, practical challenges, and
-            teams from every discipline and every level of experience.
+          {/* Typed once the logo has fully formed (the intro animation ends at about 1.8 s). */}
+          <p className="mt-6 text-2xl font-bold text-white sm:text-3xl">
+            <Typewriter text={siteConfig.motto} delay={1900} speed={60} />
+          </p>
+          <p className="mt-3 text-lg font-medium text-rwth-25 sm:text-xl">
+            {siteConfig.tagline}
+          </p>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-rwth-10">
+            {heroCopy.intro}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/about"
+              href={heroCopy.primaryCta.href}
               className={cn(
                 buttonVariants({ size: "xl" }),
-                "bg-white text-deep hover:bg-white/90",
+                "bg-white text-rwth hover:bg-white/90",
               )}
             >
-              Explore Hackathon
+              {heroCopy.primaryCta.label}
               <ArrowRight aria-hidden />
             </Link>
             <Link
-              href="/sponsors"
+              href={heroCopy.secondaryCta.href}
               className={cn(
                 buttonVariants({ variant: "outline", size: "xl" }),
                 "border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white",
               )}
             >
-              Become a Partner
+              {heroCopy.secondaryCta.label}
             </Link>
           </div>
-          <p className="mt-6 text-sm text-[#aebfcb]">
-            Date, venue and registration will be announced here once confirmed.
-          </p>
-        </div>
-        <div className="hidden lg:block" aria-hidden>
-          <FieldIllustration />
+          <p className="mt-6 text-sm text-rwth-25">{heroCopy.note}</p>
         </div>
       </Container>
     </section>
