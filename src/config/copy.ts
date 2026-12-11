@@ -50,8 +50,8 @@ export const challengesCopy: { teaser: SectionCopy; full: SectionCopy } = {
 export const programmeCopy: { teaser: SectionCopy; full: SectionCopy } = {
   teaser: {
     eyebrow: "Programme",
-    title: "Schedule coming soon",
-    lede: "The programme has not been published.",
+    title: "Fri-Sat, \n2-3 April 2027",
+    lede: "@ Couven Hall and SemiTemp, RWTH Aachen",
     linkLabel: "Programme page",
   },
   full: {

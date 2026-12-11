@@ -20,7 +20,7 @@ export function SectionHeading({
       <p className="text-sm font-medium tracking-wide text-turquoise-50">{eyebrow}</p>
       <h2
         id={id}
-        className="mt-3 font-serif text-4xl leading-tight text-foreground md:text-5xl"
+        className="mt-3 font-serif text-4xl leading-tight text-foreground md:text-5xl whitespace-pre-line"
       >
         {title}
       </h2>
