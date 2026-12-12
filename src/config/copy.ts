@@ -34,7 +34,7 @@ export const venueCopy = {
       name: "Couven Hall",
       description: "Short descriptioon on what the room will be used for.",
       address: "Kármánstraße 17–19, 52062 Aachen",
-      image: "/images/couven-hall.jpg",
+      image: "/images/couven-halle.jpg",
       mapsUrl: "https://maps.app.goo.gl/uYJssCueFYPXkwtX8",
     },
     {
