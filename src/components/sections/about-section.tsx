@@ -1,6 +1,8 @@
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { aboutCopy } from "@/config/copy";
+import { aboutCopy, venueCopy } from "@/config/copy";
+import Image from "next/image";
+import { Navigation } from "lucide-react";
 
 export function AboutSection() {
   return (
@@ -14,6 +16,66 @@ export function AboutSection() {
         <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
           {aboutCopy.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export function VenueSection() {
+  return (
+    <section
+      aria-labelledby="venue-heading"
+      className="border-t border-border py-20 md:py-28"
+    >
+      <Container className="space-y-12">
+        <SectionHeading
+          id="venue-heading"
+          eyebrow={venueCopy.eyebrow}
+          title={venueCopy.title}
+        />
+
+        <div className="grid gap-8 md:grid-cols-2">
+          {venueCopy.locations.map((place) => (
+            <div key={place.name} className="space-y-4">
+              <a
+                href={place.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${place.name} in Google Maps`}
+                className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-muted"
+              >
+                <Image
+                  src={place.image}
+                  alt={place.name}
+                  fill
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+
+                {/* Hover darken + venue name + navigation prompt */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 p-6 text-center text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span className="text-2xl font-semibold">{place.name}</span>
+                  <span className="mt-1.5 inline-flex items-center gap-1.5 text-sm text-white/90">
+                    <Navigation className="h-4 w-4" aria-hidden="true" />
+                    Click for navigation
+                  </span>
+                </div>
+              </a>
+
+              {/* Text under the picture */}
+              <div className="space-y-1.5">
+                <h3 className="text-xl font-semibold text-foreground">
+                  {place.name}
+                </h3>
+                <p className="text-base leading-relaxed text-muted-foreground">
+                  {place.description}
+                </p>
+                <p className="text-sm text-muted-foreground/80">
+                  Address: {place.address}
+                </p>
+              </div>
+            </div>
           ))}
         </div>
       </Container>

@@ -1,4 +1,4 @@
-import { AboutSection } from "@/components/sections/about-section";
+import { AboutSection, VenueSection } from "@/components/sections/about-section";
 import { HighlightsSection } from "@/components/sections/highlights-section";
 import { PillarsSection } from "@/components/sections/pillars-section";
 import { PageHero } from "@/components/shared/page-hero";
@@ -14,6 +14,7 @@ export default function AboutPage() {
     <>
       <PageHero eyebrow={copy.eyebrow} title={copy.heading} lede={copy.lede} />
       <AboutSection />
+      <VenueSection />
       <PillarsSection />
       <HighlightsSection />
     </>
