@@ -26,6 +26,27 @@ export const aboutCopy: SectionCopy & { paragraphs: string[] } = {
   ],
 };
 
+export const venueCopy = {
+  eyebrow: "The Venue",
+  title: "RWTH Aachen",
+  locations: [
+    {
+      name: "Couven Hall",
+      description: "Short descriptioon on what the room will be used for.",
+      address: "Kármánstraße 17–19, 52062 Aachen",
+      image: "/images/couven-hall.jpg",
+      mapsUrl: "https://maps.app.goo.gl/uYJssCueFYPXkwtX8",
+    },
+    {
+      name: "SemiTemp",
+      description: "Short descriptioon on what the room will be used for.",
+      address: "Schinkelstraße 15, 52062 Aachen",
+      image: "/images/semi-temp.jpg",
+      mapsUrl: "https://maps.app.goo.gl/paoFVXBe9FYQv5Bb8",
+    },
+  ],
+};
+
 export const pillarsCopy: SectionCopy = { eyebrow: "Themes", title: "Four pillars" };
 
 export const highlightsCopy: SectionCopy = {
