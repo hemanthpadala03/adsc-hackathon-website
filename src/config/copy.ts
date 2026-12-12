@@ -189,8 +189,8 @@ export const pageCopy: Record<
     metaDescription:
       "The sustAInIT programme. The schedule has not been published yet.",
     eyebrow: "Programme",
-    heading: "Approximately 24 hours of hacking",
-    lede: "The detailed programme is still being planned and will be published here.",
+    heading: "Fri-Sat, 2-3 April 2027",
+    lede: "Immerse yourself in a 36-hour weekend of creativity and collaboration—packed with workshops, networking, and an intensive 24-hour hacking sprint where interdisciplinary teams turn bold ideas into practical, sustainable solutions.",
   },
   sponsors: {
     metaTitle: "Sponsors and partners",
