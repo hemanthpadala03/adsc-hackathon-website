@@ -42,7 +42,7 @@ export const venueCopy = {
       description: "Short descriptioon on what the room will be used for.",
       address: "Schinkelstraße 15, 52062 Aachen",
       image: "/images/semi-temp.jpg",
-      mapsUrl: "https://maps.app.goo.gl/paoFVXBe9FYQv5Bb8",
+      mapsUrl: "https://maps.app.goo.gl/5BbHTPxH5nmunoBAA",
     },
   ],
 };
