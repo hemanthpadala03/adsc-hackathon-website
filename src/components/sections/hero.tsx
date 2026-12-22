@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "cn";
 
 import { Container } from "@/components/shared/container";
+import { Countdown } from "@/components/shared/countdown";
 import { FlowLines } from "@/components/shared/flow-lines";
 import { Typewriter } from "@/components/shared/typewriter";
 import { AnimatedLogo } from "@/components/shared/animated-logo";
@@ -13,7 +14,7 @@ import { siteConfig } from "@/config/site";
 export function Hero() {
   return (
     <section className="relative overflow-hidden text-foreground">
-      <FlowLines className="pointer-events-none absolute inset-x-0 bottom-0 h-72 w-full select-none md:h-96" />
+      <FlowLines className="pointer-events-none absolute inset-0 h-full w-full select-none" />
       <Container className="relative z-10 pt-20 pb-40 md:pt-28 md:pb-56">
         <div className="reveal max-w-3xl">
           <p className="text-sm font-medium tracking-wide text-rwth">
@@ -53,7 +54,11 @@ export function Hero() {
               {heroCopy.secondaryCta.label}
             </Link>
           </div>
-          <p className="mt-6 text-sm text-rwth">{heroCopy.note}</p>
+          <Countdown
+            to={siteConfig.startsAt}
+            label={`Time until ${siteConfig.dateLabel}`}
+          />
+          <p className="mt-4 font-medium text-rwth">{heroCopy.note}</p>
         </div>
       </Container>
     </section>

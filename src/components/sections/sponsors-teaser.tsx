@@ -1,6 +1,7 @@
 import { Container } from "@/components/shared/container";
 import { MoreLink } from "@/components/shared/more-link";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { Tilt } from "@/components/shared/tilt";
 import { sponsorsCopy } from "@/config/copy";
 import { sponsorSlots } from "@/config/event";
 
@@ -19,11 +20,12 @@ export function SponsorsTeaser() {
         />
         <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
           {sponsorSlots.map((slot) => (
-            <li
-              key={slot.id}
-              className="flex h-20 items-center justify-center rounded-lg border border-dashed border-foreground/25 surface bg-white/85 text-sm text-muted-foreground"
-            >
-              {slot.label}
+            <li key={slot.id}>
+              <Tilt className="rounded-lg">
+                <div className="flex h-20 items-center justify-center rounded-lg border border-dashed border-foreground/25 surface bg-white/85 text-sm text-muted-foreground">
+                  {slot.label}
+                </div>
+              </Tilt>
             </li>
           ))}
         </ul>

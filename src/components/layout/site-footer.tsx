@@ -92,7 +92,9 @@ export function SiteFooter() {
       </Container>
       <div className="border-t border-white/10">
         <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-xs text-rwth-10">
-          <p>© {siteConfig.organiser}. The date and venue are not yet final.</p>
+          <p>
+            © {siteConfig.organiser}. {siteConfig.dateLabel}, {siteConfig.venueLabel}.
+          </p>
           <nav aria-label="Legal" className="flex gap-4">
             {legalNavigation.map((item) => (
               <Link

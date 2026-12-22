@@ -20,7 +20,13 @@ type TypewriterProps = {
  * - Without JavaScript the full text appears after 3 seconds (see .typing-ghost in globals.css).
  * The invisible "ghost" copy reserves the final size so the layout never jumps while typing.
  */
-export function Typewriter({ text, highlight, speed = 60, delay, className }: TypewriterProps) {
+export function Typewriter({
+  text,
+  highlight,
+  speed = 60,
+  delay,
+  className,
+}: TypewriterProps) {
   const [count, setCount] = useState(0);
   const [state, setState] = useState<"pending" | "running" | "done">("pending");
 
@@ -54,7 +60,9 @@ export function Typewriter({ text, highlight, speed = 60, delay, className }: Ty
   const render = (value: string) => (
     <>
       {value.slice(0, from)}
-      {value.length > from ? <span className="text-ai">{value.slice(from, to)}</span> : null}
+      {value.length > from ? (
+        <span className="text-ai">{value.slice(from, to)}</span>
+      ) : null}
       {value.length > to ? value.slice(to) : null}
     </>
   );

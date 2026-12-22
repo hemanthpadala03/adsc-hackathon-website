@@ -2,6 +2,7 @@ import { Container } from "@/components/shared/container";
 import { MoreLink } from "@/components/shared/more-link";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { Tilt } from "@/components/shared/tilt";
 import { challengesCopy } from "@/config/copy";
 import { challenges } from "@/config/event";
 
@@ -23,17 +24,19 @@ export function ChallengesTeaser() {
           {featured.map((challenge, index) => (
             <li key={challenge.id}>
               <Reveal delay={index * 100} className="h-full">
-                <div className="lift h-full rounded-xl border border-dashed border-foreground/25 surface bg-white/85 p-6">
-                  <p className="text-xs font-medium tracking-wide text-eyebrow uppercase">
-                    {challenge.statusLabel}
-                  </p>
-                  <h3 className="mt-3 font-serif text-2xl text-foreground">
-                    {challenge.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {challenge.summary}
-                  </p>
-                </div>
+                <Tilt className="h-full rounded-xl">
+                  <div className="h-full rounded-xl border border-dashed border-foreground/25 surface bg-white/85 p-6">
+                    <p className="text-xs font-medium tracking-wide text-eyebrow uppercase">
+                      {challenge.statusLabel}
+                    </p>
+                    <h3 className="mt-3 font-serif text-2xl text-foreground">
+                      {challenge.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      {challenge.summary}
+                    </p>
+                  </div>
+                </Tilt>
               </Reveal>
             </li>
           ))}

@@ -11,7 +11,7 @@ import { siteConfig } from "@/config/site";
 export const heroCopy = {
   intro:
     "A large-scale, interdisciplinary hackathon about technology that serves people and the planet. Approximately 24 hours, practical challenges, and teams from every discipline and every level of experience.",
-  note: "The date and venue will be announced here once confirmed.",
+  note: `${siteConfig.dateLabel} · ${siteConfig.venueLabel}`,
   primaryCta: { label: "Explore Hackathon", href: "/about" },
   secondaryCta: { label: "Become a Partner", href: "/sponsors" },
 };
@@ -78,11 +78,16 @@ export const programmeCopy: { teaser: SectionCopy; full: SectionCopy } = {
   full: {
     eyebrow: "Programme",
     title: "The full schedule",
-    lede: "The programme has not been published. No session times are shown until the organising team confirms them.",
+    lede: "Four stages over two days. Exact times will be added here when they are fixed.",
   },
 };
 
-export const programmeStages = ["Opening", "Hacking", "Presentations", "Closing"];
+export const programmeStages = [
+  { title: "Opening", note: "Arrive, meet people and hear the challenges." },
+  { title: "Hacking", note: "Approximately 24 hours of work with your team." },
+  { title: "Presentations", note: "Every team shows what it built." },
+  { title: "Closing", note: "The weekend ends together." },
+];
 
 export const sponsorsCopy: { teaser: SectionCopy; full: SectionCopy } = {
   teaser: {
@@ -145,8 +150,7 @@ export const participationSteps = [
   },
   {
     title: "Present the result",
-    description:
-      "How and when results are presented will be added once the programme is confirmed.",
+    description: "Every team shows what it built at the end of the hackathon.",
   },
 ];
 
@@ -154,13 +158,13 @@ export const faqCopy: { teaser: SectionCopy; full: SectionCopy } = {
   teaser: {
     eyebrow: "FAQ",
     title: "Questions",
-    lede: "Answers cover only what is confirmed.",
+    lede: "The most important things to know before you come.",
     linkLabel: "All questions",
   },
   full: {
     eyebrow: "FAQ",
     title: "Questions",
-    lede: "Answers cover only what is confirmed. Everything else is marked as not yet announced.",
+    lede: "The most important things to know before you come.",
   },
 };
 
@@ -185,8 +189,7 @@ export const pageCopy: Record<
   },
   programme: {
     metaTitle: "Programme",
-    metaDescription:
-      "The sustAInIT programme. The schedule has not been published yet.",
+    metaDescription: `The sustAInIT programme: ${siteConfig.dateLabel}, ${siteConfig.venueLabel}.`,
     eyebrow: "Programme",
     heading: "Fri-Sat, 2-3 April 2027",
     lede: "Immerse yourself in a 36-hour weekend of creativity and collaboration—packed with workshops, networking, and an intensive 24-hour hacking sprint where interdisciplinary teams turn bold ideas into practical, sustainable solutions.",
@@ -201,10 +204,10 @@ export const pageCopy: Record<
   faq: {
     metaTitle: "FAQ",
     metaDescription:
-      "Frequently asked questions about sustAInIT, based on confirmed information.",
+      "Frequently asked questions about sustAInIT, with date, venue and registration.",
     eyebrow: "FAQ",
     heading: "Frequently asked questions",
-    lede: "What is confirmed, and what is still open.",
+    lede: "Date, place, teams and registration in short.",
   },
   participation: {
     metaTitle: "Participation",

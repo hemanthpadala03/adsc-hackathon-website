@@ -7,6 +7,8 @@ import type {
   SponsorSlot,
 } from "@/types/content";
 
+import { siteConfig } from "@/config/site";
+
 export const capacityNote =
   "The hackathon is planned at a large scale, and registration has no fixed limit at the moment.";
 
@@ -41,7 +43,7 @@ export const highlights: Highlight[] = [
   {
     title: "About 24 hours",
     description:
-      "Approximately 24 hours of active hacking. Arrival, presentations and the published timetable will be added only after they are confirmed.",
+      "Approximately 24 hours of active hacking within a 36-hour weekend, with workshops and networking around it.",
   },
   {
     title: "Team challenges",
@@ -110,9 +112,6 @@ export const sponsorSlots: SponsorSlot[] = [
 ];
 
 export const unconfirmedDetails = [
-  "Official event name",
-  "Date",
-  "Venue",
   "Detailed schedule",
   "Challenge briefs",
   "Speakers and mentors",
@@ -144,7 +143,7 @@ export const faqs: FaqItem[] = [
     featured: true,
     question: "How long is the hacking?",
     answer:
-      "Approximately 24 hours of active hacking. A full schedule, including how the day opens and how work is presented, has not been published.",
+      "Approximately 24 hours of active hacking within a 36-hour weekend. Exact session times will be added to the Programme page.",
   },
   {
     id: "who",
@@ -163,8 +162,7 @@ export const faqs: FaqItem[] = [
     id: "when-where",
     featured: true,
     question: "When and where does it take place?",
-    answer:
-      "The date and the venue have not been announced. Both will be published on this website when they are confirmed.",
+    answer: `Friday and Saturday, ${siteConfig.dateLabel}, at ${siteConfig.venueLabel}. The addresses and map links are on the About page.`,
   },
   {
     id: "register",

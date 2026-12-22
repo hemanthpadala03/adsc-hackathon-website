@@ -1,6 +1,7 @@
 import { Container } from "@/components/shared/container";
 import { MoreLink } from "@/components/shared/more-link";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { StageTimeline } from "@/components/shared/stage-timeline";
 import { programmeCopy, programmeStages } from "@/config/copy";
 import { schedule } from "@/config/event";
 
@@ -21,29 +22,23 @@ export function ProgrammeTeaser() {
           />
           <MoreLink href="/programme">{copy.linkLabel}</MoreLink>
         </div>
-        <ol className="space-y-4" aria-label="Programme overview">
-          {upcoming.length > 0
-            ? upcoming.map((item) => (
-                <li
-                  key={item.id}
-                  className="flex items-center justify-between rounded-lg border border-border px-5 py-4"
-                >
-                  <span className="font-medium text-foreground">{item.title}</span>
-                  <span className="text-sm text-muted-foreground">
-                    {item.time ?? "Time to be confirmed"}
-                  </span>
-                </li>
-              ))
-            : programmeStages.map((stage) => (
-                <li
-                  key={stage}
-                  className="flex items-center justify-between rounded-lg border border-dashed border-foreground/25 px-5 py-4"
-                >
-                  <span className="font-medium text-foreground">{stage}</span>
-                  <span className="text-sm text-muted-foreground">Coming soon</span>
-                </li>
-              ))}
-        </ol>
+        {upcoming.length > 0 ? (
+          <ol className="space-y-4" aria-label="Programme overview">
+            {upcoming.map((item) => (
+              <li
+                key={item.id}
+                className="flex items-center justify-between rounded-lg border border-border px-5 py-4"
+              >
+                <span className="font-medium text-foreground">{item.title}</span>
+                <span className="text-sm text-muted-foreground">
+                  {item.time ?? "Time to be confirmed"}
+                </span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <StageTimeline stages={programmeStages} />
+        )}
       </Container>
     </section>
   );

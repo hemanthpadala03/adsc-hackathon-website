@@ -3,9 +3,8 @@
 Website for the hackathon organised by the Aachen Data Science Club (ADSC) at RWTH Aachen University.
 Motto: **Innovate. Sustain. Inspire.**
 
-The official event name, date, venue, programme, speakers, sponsors, challenges, registration platform and
-pricing are **not final**. The site uses "ADSC Hackathon" as a provisional name and shows "Coming soon"
-for everything unconfirmed. `sustAInIT` is a working theme, not the confirmed name.
+**sustAInIT** takes place on 2–3 April 2027 at Couven Hall and SemiTemp, RWTH Aachen (change these in
+`src/config/site.ts`). Session times, speakers, sponsors and challenges are not final yet.
 
 ## Stack
 

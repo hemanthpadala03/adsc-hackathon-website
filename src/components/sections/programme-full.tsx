@@ -1,5 +1,6 @@
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { StageTimeline } from "@/components/shared/stage-timeline";
 import { programmeCopy, programmeStages } from "@/config/copy";
 import { schedule } from "@/config/event";
 
@@ -33,25 +34,9 @@ export function ProgrammeFull() {
             ))}
           </ol>
         ) : (
-          <ol
-            className="mt-12 grid gap-4 sm:grid-cols-2"
-            aria-label="Programme placeholder"
-          >
-            {programmeStages.map((stage, index) => (
-              <li
-                key={stage}
-                className="rounded-xl border border-dashed border-foreground/25 p-6"
-              >
-                <span className="font-serif text-3xl text-eyebrow">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 font-serif text-2xl text-foreground">{stage}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Time and details coming soon.
-                </p>
-              </li>
-            ))}
-          </ol>
+          <div className="mt-12 max-w-2xl">
+            <StageTimeline stages={programmeStages} />
+          </div>
         )}
       </Container>
     </section>

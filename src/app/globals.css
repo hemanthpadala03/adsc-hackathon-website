@@ -266,17 +266,100 @@ html {
   color-scheme: light;
 }
 
-/* Flow lines: a bright streak travels left to right along each curve. */
-.flow-line {
-  stroke-dasharray: 160 1820;
-  stroke-dashoffset: 0;
-  animation: flow var(--dur, 10s) linear infinite;
-  animation-delay: var(--delay, 0s);
+/* Countdown: a digit drops into place when it changes. */
+.digit-roll {
+  display: inline-block;
+  animation: digit-roll 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
-@keyframes flow {
-  to {
-    stroke-dashoffset: -1980;
+@keyframes digit-roll {
+  from {
+    opacity: 0;
+    transform: translateY(-0.6em) rotateX(70deg);
   }
+}
+
+/* 3D tilt towards the mouse with a light spot (components/shared/tilt.tsx). */
+.tilt {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.25s ease-out;
+}
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    18rem circle at var(--light-x, 50%) var(--light-y, 50%),
+    rgb(58 160 255 / 0.28),
+    transparent
+  );
+  transition: opacity 0.25s ease-out;
+}
+@media (hover: hover) {
+  .tilt:hover {
+    box-shadow: 0 24px 50px -24px rgb(4 18 42 / 0.6);
+  }
+  .tilt:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Programme line: fills with light on scroll (components/shared/scroll-fill.tsx). */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 2.75rem;
+}
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  inset: 1.5rem auto 1.5rem 1.4rem;
+  width: 0.2rem;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.25);
+}
+.timeline::after {
+  background: linear-gradient(#19c3b0, #89cccf, #fff);
+  box-shadow: 0 0 14px #89cccf;
+  transform: scaleY(var(--fill, 1));
+  transform-origin: top;
+}
+.timeline-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 1.5rem;
+}
+.timeline-node {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 99px;
+  border: 2px solid #89cccf;
+  background: #fff;
+  color: #0b3d91;
+  box-shadow: 0 0 0 6px rgb(137 204 207 / 0.25);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+[data-lit="false"] .timeline-node {
+  border-color: rgb(255 255 255 / 0.4);
+  background: #1d4c8f;
+  color: #fff;
+  box-shadow: none;
+  transform: scale(0.8);
 }
 
 /* Logo intro (see components/shared/animated-logo.tsx): AI and IT first, then they
@@ -570,10 +653,11 @@ button:hover > svg {
   .logo-wreath {
     animation: none;
   }
-  .flow-line {
+  .digit-roll {
     animation: none;
-    stroke-dasharray: none;
-    opacity: 0.6;
+  }
+  .tilt {
+    transform: none;
   }
   .marquee-track {
     animation: none;

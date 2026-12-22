@@ -29,7 +29,11 @@ function applyTones() {
     // Surfaces have their own background, so they never change.
     if (!(el instanceof HTMLElement) || el.matches(".surface, .surface-dark")) return;
     const box = el.getBoundingClientRect();
-    if (box.height === 0) return;
+    if (box.height === 0) {
+      // "display: contents" wrappers have no box of their own, but their children do.
+      if (getComputedStyle(el).display === "contents") [...el.children].forEach(visit);
+      return;
+    }
     if (box.height > MAX_BLOCK && el.childElementCount > 0 && !hasOwnText(el)) {
       delete el.dataset.tone;
       for (const child of el.children) visit(child);
