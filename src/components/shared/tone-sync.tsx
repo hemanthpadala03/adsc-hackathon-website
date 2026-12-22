@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect } from "react";
 
 /** Blocks taller than this are split up, so the switch happens at one height on the page. */
 const MAX_BLOCK = 160;
@@ -44,18 +44,19 @@ function applyTones() {
   document.querySelectorAll("main > *").forEach(visit);
 }
 
-const useBrowserLayoutEffect =
-  typeof window === "undefined" ? useEffect : useLayoutEffect;
-
 /** Keeps text readable on the page gradient: dark text on the light part, white below. */
 export function ToneSync() {
   const pathname = usePathname();
 
-  useBrowserLayoutEffect(() => {
-    applyTones();
-    const observer = new ResizeObserver(applyTones);
+  useEffect(() => {
+    // Wait until React has taken over the whole page before touching its elements.
+    const first = setTimeout(applyTones, 60);
+    const observer = new ResizeObserver(() => setTimeout(applyTones, 60));
     observer.observe(document.body);
-    return () => observer.disconnect();
+    return () => {
+      clearTimeout(first);
+      observer.disconnect();
+    };
   }, [pathname]);
 
   return null;

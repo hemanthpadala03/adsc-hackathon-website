@@ -11,7 +11,7 @@ type Props = { id: string; eyebrow: string; title: string; pillars: Pillar[] };
  * A scene that stays in place while you scroll through it. Thousands of particles form four
  * pillars of light, then rebuild themselves as a new shape for each theme.
  * The texts are always in the page. Visitors who prefer reduced motion, or whose browser
- * has no WebGL or JavaScript, get them as a plain list (styles: .journey in globals.css).
+ * has no canvas or JavaScript, get them as a plain list (styles: .journey in globals.css).
  */
 export function PillarJourney({ id, eyebrow, title, pillars }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -33,6 +33,9 @@ export function PillarJourney({ id, eyebrow, title, pillars }: Props) {
 
     const onScroll = () => {
       const box = root.getBoundingClientRect();
+      // Only draw while the scene is near the screen.
+      if (box.bottom > -200 && box.top < window.innerHeight + 200) scene.start();
+      else scene.stop();
       const stage = canvas.clientHeight;
       const travelled = (96 - box.top) / Math.max(root.offsetHeight - stage, 1);
       const position = Math.min(Math.max(travelled, 0), 1) * steps;
@@ -48,24 +51,17 @@ export function PillarJourney({ id, eyebrow, title, pillars }: Props) {
       scene.setPointer(event.clientX - box.left, event.clientY - box.top);
     };
     const stage = canvas.parentElement;
-    // Only draw while the scene is on screen.
-    const observer = new IntersectionObserver(
-      ([entry]) => (entry.isIntersecting ? scene.start() : scene.stop()),
-      { threshold: 0.15 },
-    );
-    observer.observe(canvas);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     stage?.addEventListener("pointermove", onPointer);
     stage?.addEventListener("pointerleave", scene.clearPointer);
     onScroll();
     return () => {
-      observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       stage?.removeEventListener("pointermove", onPointer);
       stage?.removeEventListener("pointerleave", scene.clearPointer);
-      scene.destroy();
+      scene.stop();
     };
   }, [steps]);
 

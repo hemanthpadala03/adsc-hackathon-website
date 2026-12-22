@@ -266,6 +266,19 @@ html {
   color-scheme: light;
 }
 
+/* Flow lines: a bright streak travels left to right along each curve. */
+.flow-line {
+  stroke-dasharray: 160 1820;
+  stroke-dashoffset: 0;
+  animation: flow var(--dur, 10s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -1980;
+  }
+}
+
 /* Countdown: a digit drops into place when it changes. */
 .digit-roll {
   display: inline-block;
@@ -652,6 +665,11 @@ button:hover > svg {
   .logo-word,
   .logo-wreath {
     animation: none;
+  }
+  .flow-line {
+    animation: none;
+    stroke-dasharray: none;
+    opacity: 0.6;
   }
   .digit-roll {
     animation: none;
