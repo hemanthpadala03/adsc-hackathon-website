@@ -357,52 +357,105 @@ html {
   transform: none;
 }
 
-/* Pillars: the group is visible by default; it only animates once Reveal arms it. */
-.pillar-group.reveal-on-scroll[data-reveal="hidden"] {
-  transform: none; /* the columns animate themselves */
+/* Pillars: each column is complete by default; it is only taken apart and rebuilt once
+   Reveal arms it. --order delays the right-hand column of a row, --step stacks the drums. */
+.pillar-card.reveal-on-scroll[data-reveal="hidden"] {
+  opacity: 1;
+  transform: none; /* the parts animate themselves */
 }
+.pillar-card {
+  --start: calc(var(--order, 0) * 0.25s);
+}
+.pillar-base,
+.pillar-drum,
+.pillar-capital,
+.pillar-keystone {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition:
+    transform 0.55s cubic-bezier(0.3, 1.35, 0.5, 1),
+    opacity 0.3s ease-out;
+}
+.pillar-base {
+  transition-delay: var(--start);
+}
+.pillar-drum {
+  transition-delay: calc(var(--start) + 0.25s + var(--step, 0) * 0.22s);
+}
+.pillar-capital {
+  transition-delay: calc(var(--start) + 0.95s);
+}
+.pillar-flutes,
 .pillar-arch {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.9s ease-out;
-  transition-delay: calc(var(--order, 0) * 0.18s + 0.9s);
+  transition: stroke-dashoffset 0.7s ease-out;
 }
-.pillar-shaft,
-.pillar-base {
-  transform-box: fill-box;
-  transform-origin: bottom;
+.pillar-flutes {
+  transition-delay: calc(var(--start) + 1.1s);
+}
+.pillar-arch {
   transition:
-    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
-    opacity 0.5s ease-out;
-  transition-delay: calc(var(--order, 0) * 0.18s);
+    stroke-dashoffset 0.7s ease-out,
+    opacity 0.01s linear;
+  transition-delay: calc(var(--start) + 1.3s);
 }
-.pillar-capital {
+.pillar-keystone {
+  transform-origin: center;
+  transition-delay: calc(var(--start) + 1.8s);
+}
+.pillar-text {
   transition:
-    transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1),
-    opacity 0.4s ease-out;
-  transition-delay: calc(var(--order, 0) * 0.18s + 0.65s);
-}
-[data-reveal="hidden"] .pillar-arch {
-  stroke-dashoffset: 1;
-}
-[data-reveal="hidden"] .pillar-shaft {
-  transform: scaleY(0);
+    transform 0.7s ease-out,
+    opacity 0.7s ease-out;
+  transition-delay: calc(var(--start) + 0.3s);
 }
 [data-reveal="hidden"] .pillar-base {
+  transform: scaleX(0.2);
+  opacity: 0;
+}
+[data-reveal="hidden"] .pillar-drum {
+  transform: translateY(-36px);
   opacity: 0;
 }
 [data-reveal="hidden"] .pillar-capital {
-  transform: translateY(-28px);
+  transform: translateY(-40px);
   opacity: 0;
 }
-.pillar-card .pillar {
+[data-reveal="hidden"] .pillar-flutes,
+[data-reveal="hidden"] .pillar-arch {
+  stroke-dashoffset: 1;
+}
+/* The round line cap would otherwise show as a dot before the arch is drawn. */
+[data-reveal="hidden"] .pillar-arch {
+  opacity: 0;
+}
+[data-reveal="hidden"] .pillar-keystone {
+  transform: scale(0);
+  opacity: 0;
+}
+[data-reveal="hidden"] .pillar-text {
+  transform: translateX(16px);
+  opacity: 0;
+}
+/* Taking the column apart must be instant, or it would be seen falling apart. */
+[data-reveal="hidden"] :is([class^="pillar-"]) {
+  transition: none;
+}
+.pillar {
   transition: transform 0.3s ease;
 }
 .pillar-card:hover .pillar {
   transform: translateY(-4px);
 }
-.pillar-card:hover .pillar-shaft rect {
-  fill: var(--rwth-50);
+.pillar-card:hover .pillar-keystone {
+  animation: keystone-glow 1.2s ease-in-out infinite;
+}
+@keyframes keystone-glow {
+  50% {
+    filter: drop-shadow(0 0 5px var(--turquoise));
+    transform: scale(1.3);
+  }
 }
 
 /* Hover lift for cards and list rows. */
@@ -478,12 +531,13 @@ button:hover > svg {
   .reveal-on-scroll,
   .lift,
   .zoom-frame img,
-  .pillar-arch,
-  .pillar-shaft,
-  .pillar-base,
-  .pillar-capital,
-  .pillar-card .pillar {
+  .pillar,
+  .pillar [class^="pillar-"],
+  .pillar-text {
     transition: none;
+  }
+  .pillar-card:hover .pillar-keystone {
+    animation: none;
   }
   .pillar-card:hover .pillar {
     transform: none;
