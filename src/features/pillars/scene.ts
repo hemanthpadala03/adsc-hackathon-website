@@ -47,9 +47,10 @@ function createSprites(): HTMLCanvasElement {
       SPRITE / 2,
       SPRITE / 2,
     );
-    glow.addColorStop(0, `rgba(255,255,255,1)`);
-    glow.addColorStop(0.18, `rgba(${rgb},1)`);
-    glow.addColorStop(0.45, `rgba(${rgb},0.35)`);
+    // A solid dot with a soft edge and only a faint glow around it.
+    glow.addColorStop(0, `rgba(${rgb},1)`);
+    glow.addColorStop(0.42, `rgba(${rgb},0.95)`);
+    glow.addColorStop(0.6, `rgba(${rgb},0.12)`);
     glow.addColorStop(1, `rgba(${rgb},0)`);
     context.fillStyle = glow;
     context.fillRect(i * SPRITE, 0, SPRITE, SPRITE);
@@ -100,10 +101,7 @@ export function createPillarScene(canvas: HTMLCanvasElement): PillarScene | null
       canvas.height = pixelHeight;
     }
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    context.globalCompositeOperation = "source-over";
     context.clearRect(0, 0, width, height);
-    // Overlapping dots add up to brighter light.
-    context.globalCompositeOperation = "lighter";
 
     // Wide screens: scene on the right, text on the left. Phones: scene above the text.
     const wide = width >= 700;
@@ -179,13 +177,13 @@ export function createPillarScene(canvas: HTMLCanvasElement): PillarScene | null
           screenY += dy * push;
         }
       }
-      const size = unit * (0.03 + seeds[i + 2] * 0.024 + wave * 0.018) * depth;
+      const size = unit * (0.017 + seeds[i + 2] * 0.012 + wave * 0.005) * depth;
       const colour = Math.min(
         Math.max(Math.round(tone * (COLOURS - 1)), 0),
         COLOURS - 1,
       );
       context.globalAlpha = Math.min(
-        (0.42 + seeds[i + 3] * 0.35 + wave * 0.35 + light * 0.4) *
+        (0.38 + seeds[i + 3] * 0.32 + wave * 0.18 + light * 0.2) *
           Math.min(Math.max(depth - 0.3, 0.3), 1),
         1,
       );
