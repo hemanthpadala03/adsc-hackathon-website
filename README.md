@@ -99,5 +99,5 @@ breach to the data protection authority within 72 hours.
 
 - `public/images/campus-skyline.svg` (hero) and `campus-scene.svg` (home page) are illustrations in the
   official RWTH colours, generated for this project. They are not photos of real places or people.
-- Real photos go in `src/config/gallery.ts` (see the comment there). The gallery stays hidden until
-  the list has entries. Only publish photos the club owns or has permission to use.
+- `couven-halle.jpg` and `semi-temp.jpg` show the venues on the About page. Only publish photos the club
+  owns or has permission to use.
