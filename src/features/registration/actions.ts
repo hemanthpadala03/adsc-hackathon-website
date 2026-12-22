@@ -3,17 +3,9 @@
 import { redirect } from "next/navigation";
 
 import { isRegistrationOpen, registrationConfig } from "@/config/registration";
-import {
-  attachStripeSession,
-  isAlreadyPaid,
-  isDatabaseConfigured,
-  reservePlace,
-} from "@/features/registration/db";
+import { isDatabaseConfigured, saveRegistration } from "@/features/registration/db";
+import { sendConfirmationEmail } from "@/features/registration/email";
 import { fieldNames, registrationSchema } from "@/features/registration/schema";
-import {
-  createCheckoutSession,
-  isStripeConfigured,
-} from "@/features/registration/stripe";
 
 export type RegisterState = {
   message?: string;
@@ -27,7 +19,7 @@ function text(formData: FormData, key: string): string {
 }
 
 /**
- * Validates the form, holds a place, then sends the person to Stripe's hosted checkout.
+ * Validates the form, saves the registration in the database, then shows the thank-you page.
  * Next.js Server Actions already reject cross-site requests, and validation runs again
  * here on the server, so nothing from the browser is trusted.
  */
@@ -72,36 +64,26 @@ export async function registerAction(
     return { fieldErrors, values, message: "Please check the highlighted fields." };
   }
 
-  if (!isDatabaseConfigured() || !isStripeConfigured()) {
-    console.error("Registration is open but the database or Stripe is not configured.");
+  if (!isDatabaseConfigured()) {
+    console.error("Registration is open but the database is not configured.");
     return {
       values,
       message: "Registration is temporarily unavailable. Please try again later.",
     };
   }
 
-  let checkoutUrl: string | null = null;
   try {
-    if (await isAlreadyPaid(parsed.data.email)) {
+    const result = await saveRegistration(parsed.data, registrationConfig.capacity);
+    if (result === "duplicate") {
       return { values, message: "This email address is already registered." };
     }
-
-    const reservation = await reservePlace(
-      parsed.data,
-      registrationConfig.capacity,
-      registrationConfig.reservationMinutes,
-    );
-    if (reservation.kind === "full") {
+    if (result === "full") {
       return {
         values,
         message:
           "Registration is full. Please check back later in case places free up.",
       };
     }
-
-    const session = await createCheckoutSession(reservation.id, parsed.data.email);
-    await attachStripeSession(reservation.id, session.id);
-    checkoutUrl = session.url;
   } catch (error) {
     console.error(
       "Registration failed:",
@@ -113,12 +95,9 @@ export async function registerAction(
     };
   }
 
-  if (!checkoutUrl) {
-    return {
-      values,
-      message: "Something went wrong on our side. Please try again in a moment.",
-    };
-  }
+  // The place is saved. Email is optional and never fails the registration.
+  await sendConfirmationEmail(parsed.data.email, parsed.data.name);
+
   // redirect() throws by design, so it must stay outside the try block.
-  redirect(checkoutUrl);
+  redirect(`${registrationConfig.path}/success`);
 }

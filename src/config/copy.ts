@@ -11,7 +11,7 @@ import { siteConfig } from "@/config/site";
 export const heroCopy = {
   intro:
     "A large-scale, interdisciplinary hackathon about technology that serves people and the planet. Approximately 24 hours, practical challenges, and teams from every discipline and every level of experience.",
-  note: "Date, venue and registration will be announced here once confirmed.",
+  note: "The date and venue will be announced here once confirmed.",
   primaryCta: { label: "Explore Hackathon", href: "/about" },
   secondaryCta: { label: "Become a Partner", href: "/sponsors" },
 };
@@ -110,8 +110,7 @@ export const participationCopy: { teaser: SectionCopy; full: SectionCopy } = {
 export const participationSteps = [
   {
     title: "Register",
-    description:
-      "Registration is not open yet. The link will appear here once a platform is confirmed.",
+    description: "Fill in the short form on this website. Taking part is free.",
   },
   {
     title: "Form a team",
@@ -173,8 +172,7 @@ export const pageCopy: Record<
   },
   sponsors: {
     metaTitle: "Sponsors and partners",
-    metaDescription:
-      "Partner with sustAInIT. Sponsors have not been announced yet.",
+    metaDescription: "Partner with sustAInIT. Sponsors have not been announced yet.",
     eyebrow: "Sponsors",
     heading: "Support sustainable technology",
     lede: "The hackathon connects academia, industry and society. Partnership details and confirmed partners will be listed here.",
@@ -190,10 +188,10 @@ export const pageCopy: Record<
   participation: {
     metaTitle: "Participation",
     metaDescription:
-      "Who can take part in sustAInIT and how registration will work. Registration is not open yet.",
+      "Who can take part in sustAInIT and how registration works. Taking part is free.",
     eyebrow: "Participate",
     heading: "Take part",
-    lede: "All experience levels are welcome and interdisciplinary teams are encouraged. Registration opens once the platform is confirmed.",
+    lede: "All experience levels are welcome and interdisciplinary teams are encouraged. Taking part is free.",
   },
 };
 

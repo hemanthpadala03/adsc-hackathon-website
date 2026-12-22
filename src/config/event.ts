@@ -127,8 +127,6 @@ export const unconfirmedDetails = [
   "Challenge briefs",
   "Speakers and mentors",
   "Confirmed sponsors",
-  "Registration price",
-  "Registration link",
 ] as const;
 
 export const faqs: FaqItem[] = [
@@ -183,12 +181,12 @@ export const faqs: FaqItem[] = [
     featured: true,
     question: "How do I register?",
     answer:
-      "Registration is not open. Ticketing and payment will be handled by an external platform, so this website will not collect payment details. The registration link will appear here once it exists.",
+      "Fill in the registration form on this website. The Participate page shows whether registration is open.",
   },
   {
     id: "fee",
     question: "Is there a participation fee?",
-    answer: "Registration prices have not been announced.",
+    answer: "No. Taking part is free.",
   },
   {
     id: "challenges",

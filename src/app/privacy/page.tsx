@@ -14,15 +14,9 @@ const collected = [
   "Experience level",
   "Dietary needs (optional, free text)",
   "The time you agreed to this notice",
-  "Whether your payment was received",
 ];
 
 const services = [
-  {
-    name: "Stripe",
-    purpose:
-      "takes the payment on its own page. Card details are never sent to this website.",
-  },
   { name: "Neon (database)", purpose: "stores the registration details listed above." },
   { name: "Vercel", purpose: "hosts this website." },
   { name: "Resend", purpose: "sends the confirmation email." },

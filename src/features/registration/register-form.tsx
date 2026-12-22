@@ -49,7 +49,7 @@ function describedBy(id: string, error?: string, hint?: string) {
   );
 }
 
-export function RegisterForm({ priceLabel }: { priceLabel: string }) {
+export function RegisterForm() {
   const [state, formAction, pending] = useActionState(registerAction, initialState);
   const errors = state.fieldErrors ?? {};
   const values = state.values ?? {};
@@ -211,11 +211,10 @@ export function RegisterForm({ priceLabel }: { priceLabel: string }) {
 
       <div className="space-y-3">
         <Button type="submit" size="xl" disabled={pending}>
-          {pending ? "Please wait…" : `Continue to payment (${priceLabel})`}
+          {pending ? "Please wait…" : "Register"}
         </Button>
         <p className="text-sm text-muted-foreground">
-          You will pay on Stripe&apos;s secure page. Your card details never reach this
-          website.
+          Taking part is free. Your place is saved when you press Register.
         </p>
       </div>
     </form>

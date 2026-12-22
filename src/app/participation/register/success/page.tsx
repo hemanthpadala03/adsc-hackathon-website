@@ -13,17 +13,12 @@ export const metadata = createMetadata(
 export default function RegistrationSuccessPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Register"
-        title="Thank you"
-        lede="We are processing your payment."
-      />
+      <PageHero eyebrow="Register" title="Thank you" lede="You are registered." />
       <section className="py-16 md:py-24">
         <Container className="max-w-2xl space-y-4">
           <p className="text-lg text-muted-foreground">
-            Once your payment is confirmed you will receive an email. Some payment
-            methods take a little longer than cards. If you have heard nothing after a
-            day, please contact us.
+            Your place is saved and there is nothing to pay. We will email you the date,
+            venue and programme as soon as they are confirmed.
           </p>
           <Link
             href="/"

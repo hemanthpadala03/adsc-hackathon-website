@@ -29,7 +29,7 @@ export async function sendConfirmationEmail(to: string, name: string): Promise<v
         text: [
           `Hi ${name},`,
           "",
-          `Thank you for registering for ${siteConfig.name}. We received your payment and your place is confirmed.`,
+          `Thank you for registering for ${siteConfig.name}. Your place is confirmed. Taking part is free.`,
           "",
           "We will email you the date, venue and programme as soon as they are confirmed.",
           "",

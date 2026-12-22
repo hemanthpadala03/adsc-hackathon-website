@@ -5,6 +5,7 @@ import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { StatusPill } from "@/components/shared/status-pill";
 import { capacityPolicy, unconfirmedDetails } from "@/config/event";
+import { isRegistrationOpen } from "@/config/registration";
 import { RegistrationCta } from "@/features/registration/registration-cta";
 
 type Props = { showLink?: boolean };
@@ -21,7 +22,11 @@ export function ParticipationSection({ showLink = false }: Props) {
             lede="Different levels of technical experience are welcome, and interdisciplinary teams are encouraged. You work with others on a practical challenge for approximately 24 hours."
           />
           <div className="mt-8 space-y-4">
-            <StatusPill>Registration is not open yet</StatusPill>
+            <StatusPill>
+              {isRegistrationOpen()
+                ? "Registration is open"
+                : "Registration is not open yet"}
+            </StatusPill>
             <div>
               <RegistrationCta />
             </div>

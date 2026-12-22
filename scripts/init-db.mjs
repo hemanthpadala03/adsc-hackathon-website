@@ -21,13 +21,11 @@ const statements = [
      experience_level text NOT NULL,
      dietary_needs text NOT NULL DEFAULT '',
      consent_at timestamptz NOT NULL,
-     status text NOT NULL CHECK (status IN ('pending', 'paid')),
-     reserved_until timestamptz,
-     stripe_session_id text,
-     paid_at timestamptz
+     status text NOT NULL DEFAULT 'confirmed'
+       CHECK (status IN ('confirmed', 'cancelled'))
    )`,
   `CREATE INDEX IF NOT EXISTS registrations_status_idx
-     ON registrations (status, reserved_until)`,
+     ON registrations (status)`,
 ];
 
 for (const statement of statements) {
