@@ -9,9 +9,9 @@ import { socialLinks } from "@/config/social";
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer pt-48 text-white">
-      <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
+    <footer className="text-white">
+      <Container className="grid grid-cols-2 gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="col-span-2 md:col-span-1">
           <Image
             src="/images/logo-sustainit.svg"
             alt={siteConfig.name}
@@ -25,7 +25,7 @@ export function SiteFooter() {
             Organised by the {siteConfig.organiser} ({siteConfig.organiserShort}) at{" "}
             {siteConfig.university}.
           </p>
-          <p className="mt-3 text-sm text-rwth-25">{siteConfig.motto}</p>
+          <p className="mt-3 text-sm text-rwth-10">{siteConfig.motto}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Image
               src="/images/logo-adsc.png"
@@ -45,7 +45,7 @@ export function SiteFooter() {
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="text-sm font-medium text-rwth-25">Explore</h2>
+          <h2 className="text-sm font-medium text-rwth-10">Explore</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {footerNavigation.map((item) => (
               <li key={item.href}>
@@ -61,7 +61,7 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <h2 className="text-sm font-medium text-rwth-25">Contact</h2>
+          <h2 className="text-sm font-medium text-rwth-10">Contact</h2>
           <ul className="mt-4 space-y-2 text-sm text-rwth-10">
             {siteConfig.contactEmail ? (
               <li>
@@ -91,7 +91,7 @@ export function SiteFooter() {
         </div>
       </Container>
       <div className="border-t border-white/10">
-        <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-xs text-rwth-25">
+        <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-xs text-rwth-10">
           <p>© {siteConfig.organiser}. The date and venue are not yet final.</p>
           <nav aria-label="Legal" className="flex gap-4">
             {legalNavigation.map((item) => (

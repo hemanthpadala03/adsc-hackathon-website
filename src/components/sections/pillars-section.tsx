@@ -101,7 +101,7 @@ export function PillarsSection() {
               <Reveal className="pillar-card group flex gap-6 border-t border-foreground/15 pt-6">
                 <PillarGraphic id={pillar.index} />
                 <div className="pillar-text">
-                  <span className="inline-block font-serif text-3xl text-petrol transition-transform duration-300 group-hover:translate-x-1">
+                  <span className="inline-block font-serif text-3xl text-eyebrow transition-transform duration-300 group-hover:translate-x-1">
                     {pillar.index}
                   </span>
                   <h3 className="mt-3 text-xl font-semibold text-foreground">

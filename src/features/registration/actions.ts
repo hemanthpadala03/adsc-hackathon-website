@@ -73,16 +73,9 @@ export async function registerAction(
   }
 
   try {
-    const result = await saveRegistration(parsed.data, registrationConfig.capacity);
-    if (result === "duplicate") {
+    const saved = await saveRegistration(parsed.data);
+    if (!saved) {
       return { values, message: "This email address is already registered." };
-    }
-    if (result === "full") {
-      return {
-        values,
-        message:
-          "Registration is full. Please check back later in case places free up.",
-      };
     }
   } catch (error) {
     console.error(

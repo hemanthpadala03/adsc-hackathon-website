@@ -20,7 +20,7 @@ function PlaceholderMark({ index }: { index: number }) {
 
 function LogoItem({ logo, index }: { logo: PartnerLogo; index: number }) {
   return (
-    <li className="mx-4 flex h-16 w-48 shrink-0 items-center justify-center gap-3 rounded-lg border border-foreground/10 bg-white/50 px-4 text-muted-foreground transition-colors hover:border-rwth-50 hover:text-foreground">
+    <li className="mx-4 flex h-16 w-48 shrink-0 items-center justify-center gap-3 rounded-lg border border-foreground/10 surface bg-white/85 px-4 text-muted-foreground transition-colors hover:border-rwth-50 hover:text-foreground">
       {logo.src ? (
         <Image
           src={logo.src}
@@ -46,7 +46,7 @@ export function PartnerBand() {
       aria-label={partnerBandCopy.label}
       className="border-y border-foreground/10 py-10"
     >
-      <p className="mb-6 text-center text-sm font-medium tracking-wide text-rwth">
+      <p className="mb-6 text-center text-sm font-medium tracking-wide text-link">
         {partnerBandCopy.label}
       </p>
       <div className="marquee">

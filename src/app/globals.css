@@ -13,6 +13,8 @@
   --font-heading: var(--font-serif);
   --font-wordmark: var(--font-wordmark), Poppins, Arial, sans-serif;
   --color-ai: var(--ai);
+  --color-link: var(--link);
+  --color-eyebrow: var(--eyebrow);
   --color-rwth: var(--rwth);
   --color-turquoise: var(--turquoise);
   --color-petrol: var(--petrol);
@@ -88,21 +90,25 @@
   --radius: 0.625rem;
   /* sustAInIT logo palette: black, white, electric blue for "AI", blue-to-teal lines */
   --ai: #2d64ee;
-  /* WHITE TO DARK BLUE: white at the top; the content area stays light enough for dark
-     text, then the footer continues from the same blue down to dark blue. */
-  --gradient-mid: #a9cbee;
+  /* WHITE TO DARK BLUE: one gradient over the whole page. Lightness drops by the same
+     amount at every step, so the fade is even from top to bottom. If you change these
+     colours, check the switch points in components/shared/tone-sync.tsx. */
   --page-gradient: linear-gradient(
     180deg,
     #fff 0%,
-    #dbe8f7 50%,
-    var(--gradient-mid) 100%
+    #dae8fe 10%,
+    #b6d2fb 20%,
+    #94bbf4 30%,
+    #75a3e9 40%,
+    #598dd9 50%,
+    #4176c5 60%,
+    #2d61ac 70%,
+    #1d4c8f 80%,
+    #133970 90%,
+    #0d284f 100%
   );
-  --footer-gradient: linear-gradient(
-    180deg,
-    var(--gradient-mid) 0,
-    #0b3d91 11rem,
-    #06245c 100%
-  );
+  --link: #00549f;
+  --eyebrow: #006165;
   /* Official RWTH colours: Blau, Tuerkis, Gruen, Petrol, with tints */
   --rwth: #00549f;
   --rwth-10: #e8f1fa;
@@ -158,6 +164,42 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Text colours for each part of the page gradient (set by components/shared/tone-sync.tsx).
+   Cards with class "surface" bring their own light background and always use dark text. */
+[data-tone="mid-light"] {
+  --foreground: #04122a;
+  --muted-foreground: #04122a;
+  --link: #04122a;
+  --eyebrow: #04122a;
+  --border: rgb(4 18 42 / 0.3);
+}
+[data-tone="mid-dark"],
+[data-tone="dark"] {
+  --foreground: #fff;
+  --muted-foreground: #fff;
+  --link: #fff;
+  --eyebrow: #fff;
+  --border: rgb(255 255 255 / 0.35);
+  --primary: #fff;
+  --primary-foreground: #0b3d91;
+  --ring: #fff;
+}
+[data-tone="dark"] {
+  --muted-foreground: #dae8fe;
+  --link: #cfe1fb;
+  --eyebrow: #a9e3e4;
+}
+.surface {
+  --foreground: #0b1f3a;
+  --muted-foreground: #38475c;
+  --link: #00549f;
+  --eyebrow: #006165;
+  --border: rgb(11 31 58 / 0.16);
+  --primary: #2d64ee;
+  --primary-foreground: #fff;
+  --ring: #00549f;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -167,13 +209,11 @@
   }
   body {
     @apply text-foreground;
-  }
-  /* Two gradients that meet at --gradient-mid, so there are no visible bands. */
-  main {
     background: var(--page-gradient);
   }
-  .site-footer {
-    background: var(--footer-gradient);
+  [data-tone],
+  .surface {
+    color: var(--foreground);
   }
   h1,
   h2,

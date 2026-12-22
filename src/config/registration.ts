@@ -16,12 +16,6 @@ export const registrationConfig = {
   openLabel: "Register",
   closedLabel: "Registration opening soon",
   feeLabel: "Free",
-  /**
-   * Internal hard cap on registered places. Never shown publicly.
-   * The venue limit (199) also covers volunteers and ADSC members, so lower
-   * this if the room is shared with them.
-   */
-  capacity: 199,
 };
 
 /**

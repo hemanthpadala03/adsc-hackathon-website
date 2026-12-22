@@ -32,13 +32,12 @@ npm run dev        # http://localhost:3000
 All editable content is centralised in `src/config/`:
 
 - `site.ts` – name, motto, theme label, contact email.
-- `event.ts` – pillars, highlights, challenges, schedule, sponsor slots, FAQ, capacity policy.
+- `event.ts` – pillars, highlights, challenges, schedule, sponsor slots, FAQ, capacity note.
 - `registration.ts` – registration URL. Leave `url` as `null` until a platform is confirmed; the
   registration button then stays disabled.
 - `navigation.ts`, `social.ts` – navigation and social links.
 
-**Capacity:** the venue limit of 199 includes participants, volunteers and ADSC members. Never publish
-it as the number of participant places.
+**Capacity:** registration has no limit. The public wording is `capacityNote` in `event.ts`.
 
 ## Structure
 
@@ -75,14 +74,14 @@ database. Taking part is free, so there is no payment step. It stays **closed** 
 | `RESEND_API_KEY`    | confirmation email    |
 | `EMAIL_FROM`        | confirmation email    |
 
-The internal capacity cap is in `src/config/registration.ts`. Registrations are in the `registrations`
+Registrations are in the `registrations`
 table: open it in the Neon console to view or export them. To cancel one, set its `status` to
-`cancelled`, which frees the place. Never put a key in this repository, because it is public.
+`cancelled`. Never put a key in this repository, because it is public.
 
 ### Before opening
 
 - Publish the real privacy notice and imprint (`/privacy`, `/imprint`). They are placeholders now.
-- Lower the capacity cap if volunteers and members share the 199-person venue limit.
+- Check the number of registrations against the venue limit; the form does not stop by itself.
 - Add a rate limit for `/participation/register` in the Vercel Firewall.
 
 ### How personal data is protected

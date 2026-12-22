@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { StatusPill } from "@/components/shared/status-pill";
-import { capacityPolicy, unconfirmedDetails } from "@/config/event";
+import { capacityNote, unconfirmedDetails } from "@/config/event";
 import { isRegistrationOpen } from "@/config/registration";
 import { RegistrationCta } from "@/features/registration/registration-cta";
 
@@ -30,13 +30,11 @@ export function ParticipationSection({ showLink = false }: Props) {
             <div>
               <RegistrationCta />
             </div>
-            <p className="max-w-md text-sm text-muted-foreground">
-              {capacityPolicy.publicStatement}
-            </p>
+            <p className="max-w-md text-sm text-muted-foreground">{capacityNote}</p>
             {showLink ? (
               <Link
                 href="/participation"
-                className="inline-flex items-center gap-2 text-sm font-medium text-rwth underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-2 text-sm font-medium text-link underline-offset-4 hover:underline"
               >
                 How participation works <ArrowRight className="size-4" aria-hidden />
               </Link>

@@ -10,7 +10,7 @@ import { experienceLevels } from "@/features/registration/schema";
 const initialState: RegisterState = {};
 
 const inputClass =
-  "h-11 w-full rounded-lg border border-border bg-white/50 px-3 text-base text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive";
+  "h-11 w-full rounded-lg border border-border bg-white px-3 text-base text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive";
 
 type FieldProps = {
   id: string;
@@ -55,7 +55,11 @@ export function RegisterForm() {
   const values = state.values ?? {};
 
   return (
-    <form action={formAction} noValidate className="space-y-6">
+    <form
+      action={formAction}
+      noValidate
+      className="surface space-y-6 rounded-2xl bg-white/85 p-6 shadow-sm md:p-8"
+    >
       {state.message ? (
         <p
           role="alert"
@@ -196,7 +200,7 @@ export function RegisterForm() {
           />
           <label htmlFor="consent" className="text-sm leading-relaxed text-foreground">
             I have read the{" "}
-            <Link href="/privacy" className="text-rwth underline underline-offset-4">
+            <Link href="/privacy" className="text-link underline underline-offset-4">
               privacy notice
             </Link>{" "}
             and agree that my details are stored to organise the event.

@@ -7,18 +7,8 @@ import type {
   SponsorSlot,
 } from "@/types/content";
 
-/**
- * Venue capacity is shared by participants, volunteers and ADSC members.
- * Never publish `venueLimitIncludingStaff` as the number of participant places.
- * Set the public registration cap only after those groups are counted.
- */
-export const capacityPolicy = {
-  venueLimitIncludingStaff: 199,
-  participantTargetMin: 150,
-  participantTargetPreferred: "160–170",
-  publicStatement:
-    "The hackathon is planned at a large scale. The number of participant places will be published with registration. Venue capacity is shared with volunteers and ADSC members, so participant places will be lower than the room limit.",
-};
+export const capacityNote =
+  "The hackathon is planned at a large scale, and registration has no fixed limit at the moment.";
 
 export const pillars: Pillar[] = [
   {
@@ -197,6 +187,6 @@ export const faqs: FaqItem[] = [
   {
     id: "places",
     question: "How many people can attend?",
-    answer: capacityPolicy.publicStatement,
+    answer: capacityNote,
   },
 ];

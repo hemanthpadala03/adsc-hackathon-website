@@ -4,6 +4,7 @@ import { Arimo, Geist, Geist_Mono, Poppins } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ScrollProgress } from "@/components/shared/scroll-effects";
+import { ToneSync } from "@/components/shared/tone-sync";
 import { siteConfig } from "@/config/site";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -64,10 +65,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <ScrollProgress />
         <SiteHeader />
-        <main id="main" className="flex-1">
+        {/* The minimum height keeps the footer on the dark part of the gradient. */}
+        <main id="main" className="min-h-[60rem] flex-1 md:min-h-0">
           {children}
         </main>
         <SiteFooter />
+        <ToneSync />
       </body>
     </html>
   );

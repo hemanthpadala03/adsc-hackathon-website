@@ -12,7 +12,7 @@ export function PageHero({ eyebrow, title, lede }: PageHeroProps) {
   return (
     <section className="text-foreground">
       <Container className="py-16 md:py-24">
-        <p className="text-sm font-medium tracking-wide text-rwth">{eyebrow}</p>
+        <p className="text-sm font-medium tracking-wide text-link">{eyebrow}</p>
         <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight break-words sm:text-5xl md:text-6xl">
           <Typewriter text={title} />
         </h1>

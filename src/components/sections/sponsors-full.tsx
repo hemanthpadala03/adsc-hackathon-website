@@ -42,7 +42,7 @@ export function SponsorsFull() {
             {sponsorSlots.map((slot) => (
               <li
                 key={slot.id}
-                className="flex h-32 items-center justify-center rounded-lg border border-dashed border-foreground/25 bg-white/50 text-sm text-muted-foreground"
+                className="flex h-32 items-center justify-center rounded-lg border border-dashed border-foreground/25 surface bg-white/85 text-sm text-muted-foreground"
               >
                 {slot.label}
               </li>
@@ -53,7 +53,7 @@ export function SponsorsFull() {
               <>
                 Partnership enquiries:{" "}
                 <a
-                  className="font-medium text-rwth underline underline-offset-4"
+                  className="font-medium text-link underline underline-offset-4"
                   href={`mailto:${siteConfig.contactEmail}`}
                 >
                   {siteConfig.contactEmail}

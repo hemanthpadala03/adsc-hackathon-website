@@ -2,7 +2,7 @@ import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { StatusPill } from "@/components/shared/status-pill";
 import { participationCopy, participationSteps } from "@/config/copy";
-import { capacityPolicy, unconfirmedDetails } from "@/config/event";
+import { capacityNote, unconfirmedDetails } from "@/config/event";
 import { isRegistrationOpen, registrationConfig } from "@/config/registration";
 import { RegistrationCta } from "@/features/registration/registration-cta";
 
@@ -23,7 +23,7 @@ export function ParticipationFull() {
           <ol className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             {participationSteps.map((step, index) => (
               <li key={step.title} className="border-t border-foreground/15 pt-6">
-                <span className="font-serif text-3xl text-petrol">
+                <span className="font-serif text-3xl text-eyebrow">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-3 text-xl font-semibold text-foreground">
@@ -62,9 +62,7 @@ export function ParticipationFull() {
             <div>
               <RegistrationCta />
             </div>
-            <p className="max-w-md text-sm text-muted-foreground">
-              {capacityPolicy.publicStatement}
-            </p>
+            <p className="max-w-md text-sm text-muted-foreground">{capacityNote}</p>
           </div>
           <div>
             <h3 className="font-serif text-2xl text-foreground">
