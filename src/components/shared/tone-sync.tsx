@@ -26,8 +26,8 @@ function hasOwnText(el: Element) {
 function applyTones() {
   const pageHeight = document.body.scrollHeight;
   const visit = (el: Element) => {
-    // Surfaces are cards with their own light background, so they never change.
-    if (!(el instanceof HTMLElement) || el.classList.contains("surface")) return;
+    // Surfaces have their own background, so they never change.
+    if (!(el instanceof HTMLElement) || el.matches(".surface, .surface-dark")) return;
     const box = el.getBoundingClientRect();
     if (box.height === 0) return;
     if (box.height > MAX_BLOCK && el.childElementCount > 0 && !hasOwnText(el)) {

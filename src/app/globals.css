@@ -200,6 +200,15 @@
   --ring: #00549f;
 }
 
+/* A dark panel with its own background: always light text. */
+.surface-dark {
+  --foreground: #fff;
+  --muted-foreground: #dae8fe;
+  --link: #cfe1fb;
+  --eyebrow: #89cccf;
+  --ring: #fff;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -397,105 +406,115 @@ html {
   transform: none;
 }
 
-/* Pillars: each column is complete by default; it is only taken apart and rebuilt once
-   Reveal arms it. --order delays the right-hand column of a row, --step stacks the drums. */
-.pillar-card.reveal-on-scroll[data-reveal="hidden"] {
+/* Pillar scene (features/pillars): the stage sticks while the visitor scrolls past it. */
+.journey {
+  position: relative;
+  height: 380svh;
+}
+.journey-stage {
+  position: sticky;
+  top: 6rem; /* also used in pillar-journey.tsx (96 px) */
+  height: calc(100svh - 7.5rem);
+  min-height: 30rem;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  color: var(--foreground);
+  background: radial-gradient(60% 70% at 72% 50%, #123a7c, transparent), #061633;
+  box-shadow: 0 30px 80px -30px rgb(6 22 51 / 0.7);
+}
+.journey-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.journey-texts {
+  position: absolute;
+  inset: 58% 1.5rem 3.5rem;
+  pointer-events: none;
+}
+.journey-slide {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  transform: translateY(2rem);
+  transition:
+    opacity 0.35s ease-out,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.journey-slide[data-active] {
   opacity: 1;
-  transform: none; /* the parts animate themselves */
+  transform: none;
+  transition-delay: 0.15s;
 }
-.pillar-card {
-  --start: calc(var(--order, 0) * 0.25s);
+.journey-nav {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 1.5rem;
+  display: flex;
+  gap: 0.5rem;
 }
-.pillar-base,
-.pillar-drum,
-.pillar-capital,
-.pillar-keystone {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  transition:
-    transform 0.55s cubic-bezier(0.3, 1.35, 0.5, 1),
-    opacity 0.3s ease-out;
+.journey-dot {
+  position: relative;
+  width: 2.75rem;
+  height: 1.5rem;
+  cursor: pointer;
 }
-.pillar-base {
-  transition-delay: var(--start);
+.journey-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0.65rem 0;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.3);
+  transition: background-color 0.3s ease;
 }
-.pillar-drum {
-  transition-delay: calc(var(--start) + 0.25s + var(--step, 0) * 0.22s);
+.journey-dot:hover::before {
+  background: rgb(255 255 255 / 0.6);
 }
-.pillar-capital {
-  transition-delay: calc(var(--start) + 0.95s);
+.journey-dot[aria-current]::before {
+  background: var(--turquoise-50);
 }
-.pillar-flutes,
-.pillar-arch {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.7s ease-out;
+.journey-dot:focus-visible {
+  outline: 2px solid #fff;
+  border-radius: 4px;
 }
-.pillar-flutes {
-  transition-delay: calc(var(--start) + 1.1s);
-}
-.pillar-arch {
-  transition:
-    stroke-dashoffset 0.7s ease-out,
-    opacity 0.01s linear;
-  transition-delay: calc(var(--start) + 1.3s);
-}
-.pillar-keystone {
-  transform-origin: center;
-  transition-delay: calc(var(--start) + 1.8s);
-}
-.pillar-text {
-  transition:
-    transform 0.7s ease-out,
-    opacity 0.7s ease-out;
-  transition-delay: calc(var(--start) + 0.3s);
-}
-[data-reveal="hidden"] .pillar-base {
-  transform: scaleX(0.2);
-  opacity: 0;
-}
-[data-reveal="hidden"] .pillar-drum {
-  transform: translateY(-36px);
-  opacity: 0;
-}
-[data-reveal="hidden"] .pillar-capital {
-  transform: translateY(-40px);
-  opacity: 0;
-}
-[data-reveal="hidden"] .pillar-flutes,
-[data-reveal="hidden"] .pillar-arch {
-  stroke-dashoffset: 1;
-}
-/* The round line cap would otherwise show as a dot before the arch is drawn. */
-[data-reveal="hidden"] .pillar-arch {
-  opacity: 0;
-}
-[data-reveal="hidden"] .pillar-keystone {
-  transform: scale(0);
-  opacity: 0;
-}
-[data-reveal="hidden"] .pillar-text {
-  transform: translateX(16px);
-  opacity: 0;
-}
-/* Taking the column apart must be instant, or it would be seen falling apart. */
-[data-reveal="hidden"] :is([class^="pillar-"]) {
-  transition: none;
-}
-.pillar {
-  transition: transform 0.3s ease;
-}
-.pillar-card:hover .pillar {
-  transform: translateY(-4px);
-}
-.pillar-card:hover .pillar-keystone {
-  animation: keystone-glow 1.2s ease-in-out infinite;
-}
-@keyframes keystone-glow {
-  50% {
-    filter: drop-shadow(0 0 5px var(--turquoise));
-    transform: scale(1.3);
+@media (min-width: 768px) {
+  .journey-texts {
+    inset: 0 54% 0 4rem;
   }
+  .journey-slide {
+    inset: 50% 0 auto;
+    transform: translateY(calc(-50% + 2rem));
+  }
+  .journey-slide[data-active] {
+    transform: translateY(-50%);
+  }
+  .journey-nav {
+    bottom: 2rem;
+    left: 4rem;
+  }
+}
+
+/* Plain list instead of the scene. The same rules follow for reduced motion below. */
+.journey[data-plain],
+.journey[data-plain] .journey-stage {
+  height: auto;
+}
+.journey[data-plain] .journey-stage,
+.journey[data-plain] .journey-texts,
+.journey[data-plain] .journey-slide,
+.journey[data-plain] .journey-slide[data-active] {
+  position: static;
+  opacity: 1;
+  transform: none;
+}
+.journey[data-plain] .journey-texts {
+  display: grid;
+  gap: 2.5rem;
+  padding: 2.5rem 1.5rem;
+}
+.journey[data-plain] :is(.journey-canvas, .journey-nav) {
+  display: none;
 }
 
 /* Hover lift for cards and list rows. */
@@ -570,17 +589,30 @@ button:hover > svg {
   }
   .reveal-on-scroll,
   .lift,
-  .zoom-frame img,
-  .pillar,
-  .pillar [class^="pillar-"],
-  .pillar-text {
+  .zoom-frame img {
     transition: none;
   }
-  .pillar-card:hover .pillar-keystone {
-    animation: none;
+  .journey,
+  .journey-stage {
+    height: auto;
   }
-  .pillar-card:hover .pillar {
+  .journey-stage,
+  .journey-texts,
+  .journey-slide,
+  .journey-slide[data-active] {
+    position: static;
+    opacity: 1;
     transform: none;
+    transition: none;
+  }
+  .journey-texts {
+    display: grid;
+    gap: 2.5rem;
+    padding: 2.5rem 1.5rem;
+  }
+  .journey-canvas,
+  .journey-nav {
+    display: none;
   }
   .lift:hover,
   .zoom-frame:hover img {
