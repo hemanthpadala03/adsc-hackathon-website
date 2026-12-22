@@ -32,14 +32,14 @@ export const venueCopy = {
   locations: [
     {
       name: "Couven Hall",
-      description: "Short descriptioon on what the room will be used for.",
+      description: "We will add details on how this room is used soon.",
       address: "Kármánstraße 17–19, 52062 Aachen",
       image: "/images/couven-halle.jpg",
       mapsUrl: "https://maps.app.goo.gl/uYJssCueFYPXkwtX8",
     },
     {
       name: "SemiTemp",
-      description: "Short descriptioon on what the room will be used for.",
+      description: "We will add details on how this room is used soon.",
       address: "Schinkelstraße 15, 52062 Aachen",
       image: "/images/semi-temp.jpg",
       mapsUrl: "https://maps.app.goo.gl/5BbHTPxH5nmunoBAA",

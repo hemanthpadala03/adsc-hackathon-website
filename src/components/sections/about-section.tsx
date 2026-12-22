@@ -44,12 +44,13 @@ export function VenueSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Open ${place.name} in Google Maps`}
-                className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-muted"
+                className="surface group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-muted"
               >
                 <Image
                   src={place.image}
                   alt={place.name}
                   fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
 
@@ -65,13 +66,11 @@ export function VenueSection() {
 
               {/* Text under the picture */}
               <div className="space-y-1.5">
-                <h3 className="text-xl font-semibold text-foreground">
-                  {place.name}
-                </h3>
+                <h3 className="text-xl font-semibold text-foreground">{place.name}</h3>
                 <p className="text-base leading-relaxed text-muted-foreground">
                   {place.description}
                 </p>
-                <p className="text-sm text-muted-foreground/80">
+                <p className="text-sm text-muted-foreground">
                   Address: {place.address}
                 </p>
               </div>
