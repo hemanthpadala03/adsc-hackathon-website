@@ -62,24 +62,24 @@
 }
 
 :root {
-  --background: #000000;
-  --foreground: #f4f7fb;
-  --card: #0b1118;
-  --card-foreground: #f4f7fb;
-  --popover: #0b1118;
-  --popover-foreground: #f4f7fb;
+  --background: #ffffff;
+  --foreground: #0b1f3a;
+  --card: #ffffff;
+  --card-foreground: #0b1f3a;
+  --popover: #ffffff;
+  --popover-foreground: #0b1f3a;
   --primary: #2d64ee;
   --primary-foreground: #ffffff;
-  --secondary: rgb(255 255 255 / 0.08);
-  --secondary-foreground: #f4f7fb;
-  --muted: rgb(255 255 255 / 0.06);
-  --muted-foreground: #b3bdc9;
-  --accent: rgb(255 255 255 / 0.1);
-  --accent-foreground: #f4f7fb;
+  --secondary: rgb(11 31 58 / 0.08);
+  --secondary-foreground: #0b1f3a;
+  --muted: rgb(11 31 58 / 0.06);
+  --muted-foreground: #38475c;
+  --accent: rgb(11 31 58 / 0.08);
+  --accent-foreground: #0b1f3a;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: rgb(255 255 255 / 0.14);
-  --input: rgb(255 255 255 / 0.18);
-  --ring: #89cccf;
+  --border: rgb(11 31 58 / 0.16);
+  --input: rgb(11 31 58 / 0.4);
+  --ring: #00549f;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -87,9 +87,22 @@
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
   /* sustAInIT logo palette: black, white, electric blue for "AI", blue-to-teal lines */
-  --ai: #4d8dff;
-  /* BLACK TO BLUE: black at the top, fading to blue at the bottom of the page. */
-  --page-gradient: linear-gradient(180deg, #000 0%, #04162f 60%, #0a3a82 100%);
+  --ai: #2d64ee;
+  /* WHITE TO DARK BLUE: white at the top; the content area stays light enough for dark
+     text, then the footer continues from the same blue down to dark blue. */
+  --gradient-mid: #a9cbee;
+  --page-gradient: linear-gradient(
+    180deg,
+    #fff 0%,
+    #dbe8f7 50%,
+    var(--gradient-mid) 100%
+  );
+  --footer-gradient: linear-gradient(
+    180deg,
+    var(--gradient-mid) 0,
+    #0b3d91 11rem,
+    #06245c 100%
+  );
   /* Official RWTH colours: Blau, Tuerkis, Gruen, Petrol, with tints */
   --rwth: #00549f;
   --rwth-10: #e8f1fa;
@@ -150,13 +163,17 @@
     @apply border-border outline-ring/50;
   }
   html {
-    background-color: #000;
+    background-color: #fff;
   }
   body {
     @apply text-foreground;
-    /* One gradient over the whole page height, so there are no visible bands.
-       Branch variants only change --page-gradient. */
+  }
+  /* Two gradients that meet at --gradient-mid, so there are no visible bands. */
+  main {
     background: var(--page-gradient);
+  }
+  .site-footer {
+    background: var(--footer-gradient);
   }
   h1,
   h2,
@@ -197,7 +214,7 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 /* Flow lines: a bright streak travels left to right along each curve. */
@@ -258,7 +275,7 @@ html {
 /* Outlined letters (hollow, white stroke). */
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 2px #fff;
+  -webkit-text-stroke: 2px currentColor;
   paint-order: stroke fill;
 }
 

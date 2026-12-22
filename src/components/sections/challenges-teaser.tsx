@@ -11,10 +11,7 @@ export function ChallengesTeaser() {
   const featured = challenges.filter((challenge) => challenge.featured);
 
   return (
-    <section
-      aria-labelledby="challenges-heading"
-      className="py-20 md:py-28"
-    >
+    <section aria-labelledby="challenges-heading" className="py-20 md:py-28">
       <Container>
         <SectionHeading
           id="challenges-heading"
@@ -26,8 +23,8 @@ export function ChallengesTeaser() {
           {featured.map((challenge, index) => (
             <li key={challenge.id}>
               <Reveal delay={index * 100} className="h-full">
-                <div className="lift h-full rounded-xl border border-dashed border-foreground/25 bg-white/5 p-6">
-                  <p className="text-xs font-medium tracking-wide text-turquoise-50 uppercase">
+                <div className="lift h-full rounded-xl border border-dashed border-foreground/25 bg-white/50 p-6">
+                  <p className="text-xs font-medium tracking-wide text-petrol uppercase">
                     {challenge.statusLabel}
                   </p>
                   <h3 className="mt-3 font-serif text-2xl text-foreground">

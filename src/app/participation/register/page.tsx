@@ -55,7 +55,7 @@ export default function RegisterPage() {
               </p>
               <Link
                 href="/participation"
-                className="text-sm font-medium text-rwth-50 underline underline-offset-4"
+                className="text-sm font-medium text-rwth underline underline-offset-4"
               >
                 Back to participation
               </Link>

@@ -9,7 +9,7 @@ import { socialLinks } from "@/config/social";
 
 export function SiteFooter() {
   return (
-    <footer className="text-white">
+    <footer className="site-footer pt-48 text-white">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Image
@@ -92,9 +92,7 @@ export function SiteFooter() {
       </Container>
       <div className="border-t border-white/10">
         <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-xs text-rwth-25">
-          <p>
-            © {siteConfig.organiser}. The date and venue are not yet final.
-          </p>
+          <p>© {siteConfig.organiser}. The date and venue are not yet final.</p>
           <nav aria-label="Legal" className="flex gap-4">
             {legalNavigation.map((item) => (
               <Link

@@ -26,14 +26,14 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 bg-black/30 backdrop-blur">
+    <header className="sticky top-0 z-40 bg-white/70 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-6">
         <Link
           href="/"
           className="flex items-center gap-3 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <Image
-            src="/images/logo-sustainit.svg"
+            src="/images/logo-sustainit-light.svg"
             alt={siteConfig.name}
             width={1211}
             height={217}
@@ -50,8 +50,8 @@ export function SiteHeader() {
               href={item.href}
               aria-current={isActive(pathname, item.href) ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-rwth-50 focus-visible:ring-3 focus-visible:ring-ring/50 outline-none",
-                isActive(pathname, item.href) && "font-medium text-rwth-50",
+                "rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-rwth focus-visible:ring-3 focus-visible:ring-ring/50 outline-none",
+                isActive(pathname, item.href) && "font-medium text-rwth",
               )}
             >
               {item.label}
@@ -78,7 +78,7 @@ export function SiteHeader() {
           <SheetContent side="right">
             <SheetTitle className="px-5 pt-5">
               <Image
-                src="/images/logo-sustainit.svg"
+                src="/images/logo-sustainit-light.svg"
                 alt={siteConfig.name}
                 width={1211}
                 height={217}
@@ -94,7 +94,7 @@ export function SiteHeader() {
                   render={<Link href={item.href} />}
                   className={cn(
                     "rounded-md px-3 py-3 text-base text-foreground hover:bg-muted",
-                    isActive(pathname, item.href) && "font-medium text-rwth-50",
+                    isActive(pathname, item.href) && "font-medium text-rwth",
                   )}
                 >
                   {item.label}
